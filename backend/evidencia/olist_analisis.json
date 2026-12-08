@@ -1,0 +1,4041 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "source_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "source_files": [
+    {
+      "name": "olist_customers_dataset.csv",
+      "rows": 99441
+    },
+    {
+      "name": "olist_order_items_dataset.csv",
+      "rows": 112650
+    },
+    {
+      "name": "olist_order_payments_dataset.csv",
+      "rows": 103886
+    },
+    {
+      "name": "olist_order_reviews_dataset.csv",
+      "rows": 99224
+    },
+    {
+      "name": "olist_orders_dataset.csv",
+      "rows": 99441
+    },
+    {
+      "name": "olist_products_dataset.csv",
+      "rows": 32951
+    },
+    {
+      "name": "olist_sellers_dataset.csv",
+      "rows": 3095
+    },
+    {
+      "name": "product_category_name_translation.csv",
+      "rows": 71
+    },
+    {
+      "name": "olist_geolocation_dataset.csv",
+      "rows": 1000163
+    }
+  ],
+  "quality": {
+    "order_duplicates": 0,
+    "item_duplicates": 0,
+    "orphan_items": 0,
+    "missing_category_products": 610,
+    "missing_review_orders": 768,
+    "orders_multiple_reviews": 547,
+    "review_rows_discarded": 551,
+    "delivered_missing_dates": 8,
+    "negative_delivery_days": 0,
+    "unknown_cost_items": 110197,
+    "payments_missing_delivered": 1,
+    "payment_discrepancy_orders": 276,
+    "payment_discrepancy_net": 2831.4799999999514
+  },
+  "coverage": {
+    "all_orders": 99441,
+    "delivered_orders": 96478,
+    "delivered_items": 110197,
+    "delivered_customers": 93358,
+    "products": 32216,
+    "sellers": 2970,
+    "categories": 74,
+    "states": 27,
+    "start": "2016-09-04",
+    "end": "2018-10-17",
+    "delivered_start": "2016-09-15",
+    "delivered_end": "2018-08-29",
+    "statuses": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    }
+  },
+  "kpis": {
+    "item_value": 13221498.11,
+    "freight": 2198275.6399999997,
+    "payments": 15422461.77,
+    "ticket": 137.0415857501192,
+    "late_orders": 6534,
+    "delivery_denominator": 96470,
+    "late_rate": 0.06773090079817559,
+    "delivery_median": 10.0,
+    "delivery_p90": 23.0,
+    "review_mean": 4.156544786710076,
+    "review_denominator": 95832,
+    "repeat_rate": 0.03000278497825575
+  },
+  "association": {
+    "n_exposed": 6381,
+    "n_reference": 89443,
+    "events_exposed": 3980,
+    "events_reference": 8282,
+    "rate_exposed": 0.6237266886068015,
+    "rate_reference": 0.09259528414744586,
+    "risk_difference": 0.5311314044593556,
+    "difference_ci95": [
+      0.5190938838806249,
+      0.5431689250380862
+    ],
+    "risk_ratio": 6.736052428043727,
+    "risk_ratio_ci95": [
+      6.550048739948099,
+      6.927338118359302
+    ],
+    "exposed_ci95": [
+      0.6117691296549479,
+      0.63553536649955
+    ],
+    "reference_ci95": [
+      0.09071310741753723,
+      0.09451245436429669
+    ],
+    "chi_square": 15057.165426929445,
+    "p_value": 0.0,
+    "cramers_v": 0.39640074593106156
+  },
+  "adjusted_association": {
+    "mantel_haenszel_odds_ratio": 14.996864385492778,
+    "strata": 2301,
+    "orders": 60401,
+    "controls": [
+      "estado de destino",
+      "mes de compra",
+      "categoría del ítem de mayor precio"
+    ]
+  },
+  "review_sensitivity": {
+    "n_exposed": 6381,
+    "n_reference": 89443,
+    "events_exposed": 3982,
+    "events_reference": 8290,
+    "rate_exposed": 0.6240401191035888,
+    "rate_reference": 0.09268472658564672,
+    "risk_difference": 0.5313553925179421,
+    "difference_ci95": [
+      0.5193196840354306,
+      0.5433911010004535
+    ],
+    "risk_ratio": 6.732933699997864,
+    "risk_ratio_ci95": [
+      6.5471251669387796,
+      6.924015511034267
+    ],
+    "exposed_ci95": [
+      0.6120843364939029,
+      0.6358466435013915
+    ],
+    "reference_ci95": [
+      0.09080172251855857,
+      0.09460271645713762
+    ]
+  },
+  "states": [
+    {
+      "customer_state": "SP",
+      "orders": 40494,
+      "late_orders": 1820.0,
+      "item_value": 5066562.98,
+      "freight": 701955.25,
+      "delivery_median": 7.0,
+      "delivery_p90": 16.0,
+      "late_rate": 0.0449449301,
+      "share_late": 0.2785430058,
+      "ci95_low": 0.0429697932,
+      "ci95_high": 0.0470063963,
+      "reviewed": 40266,
+      "bad_reviews": 4290.0,
+      "bad_review_rate": 0.106541499
+    },
+    {
+      "customer_state": "RJ",
+      "orders": 12350,
+      "late_orders": 1495.0,
+      "item_value": 1759651.1300000001,
+      "freight": 295750.44,
+      "delivery_median": 12.0,
+      "delivery_p90": 29.0,
+      "late_rate": 0.1210526316,
+      "share_late": 0.2288031833,
+      "ci95_low": 0.1154173024,
+      "ci95_high": 0.1269236301,
+      "reviewed": 12211,
+      "bad_reviews": 2239.0,
+      "bad_review_rate": 0.1833592662
+    },
+    {
+      "customer_state": "MG",
+      "orders": 11354,
+      "late_orders": 519.0,
+      "item_value": 1552481.83,
+      "freight": 266409.84,
+      "delivery_median": 10.0,
+      "delivery_p90": 20.0,
+      "late_rate": 0.0457107627,
+      "share_late": 0.0794306703,
+      "ci95_low": 0.0420202955,
+      "ci95_high": 0.0497085301,
+      "reviewed": 11285,
+      "bad_reviews": 1325.0,
+      "bad_review_rate": 0.1174124945
+    },
+    {
+      "customer_state": "BA",
+      "orders": 3256,
+      "late_orders": 396.0,
+      "item_value": 493584.14,
+      "freight": 97553.67,
+      "delivery_median": 17.0,
+      "delivery_p90": 32.0,
+      "late_rate": 0.1216216216,
+      "share_late": 0.0606060606,
+      "ci95_low": 0.1108385706,
+      "ci95_high": 0.1332964491,
+      "reviewed": 3229,
+      "bad_reviews": 550.0,
+      "bad_review_rate": 0.1703313719
+    },
+    {
+      "customer_state": "RS",
+      "orders": 5344,
+      "late_orders": 325.0,
+      "item_value": 728718.47,
+      "freight": 132560.32,
+      "delivery_median": 13.0,
+      "delivery_p90": 26.0,
+      "late_rate": 0.0608158683,
+      "share_late": 0.0497398225,
+      "ci95_low": 0.0547182317,
+      "ci95_high": 0.0675444539,
+      "reviewed": 5326,
+      "bad_reviews": 635.0,
+      "bad_review_rate": 0.1192264363
+    },
+    {
+      "customer_state": "SC",
+      "orders": 3546,
+      "late_orders": 291.0,
+      "item_value": 507012.13,
+      "freight": 88115.65,
+      "delivery_median": 13.0,
+      "delivery_p90": 26.0,
+      "late_rate": 0.0820642978,
+      "share_late": 0.0445362718,
+      "ci95_low": 0.0734765119,
+      "ci95_high": 0.0915566214,
+      "reviewed": 3519,
+      "bad_reviews": 457.0,
+      "bad_review_rate": 0.1298664393
+    },
+    {
+      "customer_state": "ES",
+      "orders": 1995,
+      "late_orders": 214.0,
+      "item_value": 268643.45,
+      "freight": 49014.48,
+      "delivery_median": 14.0,
+      "delivery_p90": 25.0,
+      "late_rate": 0.1072681704,
+      "share_late": 0.03275176,
+      "ci95_low": 0.0944358638,
+      "ci95_high": 0.1216100146,
+      "reviewed": 1969,
+      "bad_reviews": 271.0,
+      "bad_review_rate": 0.1376333164
+    },
+    {
+      "customer_state": "PR",
+      "orders": 4923,
+      "late_orders": 199.0,
+      "item_value": 666063.51,
+      "freight": 115645.29,
+      "delivery_median": 10.0,
+      "delivery_p90": 20.0,
+      "late_rate": 0.0404225066,
+      "share_late": 0.0304560759,
+      "ci95_low": 0.0352697757,
+      "ci95_high": 0.0462919028,
+      "reviewed": 4900,
+      "bad_reviews": 533.0,
+      "bad_review_rate": 0.1087755102
+    },
+    {
+      "customer_state": "CE",
+      "orders": 1279,
+      "late_orders": 176.0,
+      "item_value": 219757.38,
+      "freight": 46679.39,
+      "delivery_median": 18.0,
+      "delivery_p90": 35.0,
+      "late_rate": 0.1376075059,
+      "share_late": 0.0269360269,
+      "ci95_low": 0.1198104458,
+      "ci95_high": 0.157574929,
+      "reviewed": 1273,
+      "bad_reviews": 220.0,
+      "bad_review_rate": 0.17282011
+    },
+    {
+      "customer_state": "PE",
+      "orders": 1593,
+      "late_orders": 153.0,
+      "item_value": 251889.49,
+      "freight": 57082.56,
+      "delivery_median": 16.0,
+      "delivery_p90": 30.8,
+      "late_rate": 0.0960451977,
+      "share_late": 0.023415978,
+      "ci95_low": 0.0825323267,
+      "ci95_high": 0.1115016252,
+      "reviewed": 1579,
+      "bad_reviews": 234.0,
+      "bad_review_rate": 0.1481950602
+    },
+    {
+      "customer_state": "GO",
+      "orders": 1957,
+      "late_orders": 128.0,
+      "item_value": 282836.7,
+      "freight": 51375.65,
+      "delivery_median": 14.0,
+      "delivery_p90": 25.0,
+      "late_rate": 0.065406234,
+      "share_late": 0.0195898378,
+      "ci95_low": 0.0552812816,
+      "ci95_high": 0.0772340003,
+      "reviewed": 1946,
+      "bad_reviews": 258.0,
+      "bad_review_rate": 0.1325796506
+    },
+    {
+      "customer_state": "MA",
+      "orders": 717,
+      "late_orders": 125.0,
+      "item_value": 117009.38,
+      "freight": 30794.17,
+      "delivery_median": 19.0,
+      "delivery_p90": 34.0,
+      "late_rate": 0.1743375174,
+      "share_late": 0.0191307009,
+      "ci95_low": 0.1483221929,
+      "ci95_high": 0.2038238382,
+      "reviewed": 712,
+      "bad_reviews": 142.0,
+      "bad_review_rate": 0.1994382022
+    },
+    {
+      "customer_state": "DF",
+      "orders": 2080,
+      "late_orders": 118.0,
+      "item_value": 296498.41,
+      "freight": 49624.94,
+      "delivery_median": 11.0,
+      "delivery_p90": 22.0,
+      "late_rate": 0.0567307692,
+      "share_late": 0.0180593817,
+      "ci95_low": 0.0475822144,
+      "ci95_high": 0.067513614,
+      "reviewed": 2070,
+      "bad_reviews": 272.0,
+      "bad_review_rate": 0.1314009662
+    },
+    {
+      "customer_state": "PA",
+      "orders": 946,
+      "late_orders": 106.0,
+      "item_value": 174470.59,
+      "freight": 37552.98,
+      "delivery_median": 21.0,
+      "delivery_p90": 39.0,
+      "late_rate": 0.11205074,
+      "share_late": 0.0162228344,
+      "ci95_low": 0.0934987842,
+      "ci95_high": 0.1337406744,
+      "reviewed": 933,
+      "bad_reviews": 169.0,
+      "bad_review_rate": 0.18113612
+    },
+    {
+      "customer_state": "AL",
+      "orders": 397,
+      "late_orders": 85.0,
+      "item_value": 78855.72,
+      "freight": 15316.77,
+      "delivery_median": 22.0,
+      "delivery_p90": 39.4,
+      "late_rate": 0.2141057935,
+      "share_late": 0.0130088766,
+      "ci95_low": 0.1765955948,
+      "ci95_high": 0.2570957188,
+      "reviewed": 394,
+      "bad_reviews": 83.0,
+      "bad_review_rate": 0.2106598985
+    },
+    {
+      "customer_state": "MS",
+      "orders": 701,
+      "late_orders": 68.0,
+      "item_value": 115429.97,
+      "freight": 18937.58,
+      "delivery_median": 14.0,
+      "delivery_p90": 25.0,
+      "late_rate": 0.0970042796,
+      "share_late": 0.0104071013,
+      "ci95_low": 0.0772410751,
+      "ci95_high": 0.1211602208,
+      "reviewed": 699,
+      "bad_reviews": 93.0,
+      "bad_review_rate": 0.1330472103
+    },
+    {
+      "customer_state": "PI",
+      "orders": 476,
+      "late_orders": 66.0,
+      "item_value": 84721.0,
+      "freight": 20457.19,
+      "delivery_median": 16.0,
+      "delivery_p90": 30.0,
+      "late_rate": 0.1386554622,
+      "share_late": 0.0101010101,
+      "ci95_low": 0.1104920631,
+      "ci95_high": 0.1726044813,
+      "reviewed": 471,
+      "bad_reviews": 76.0,
+      "bad_review_rate": 0.161358811
+    },
+    {
+      "customer_state": "PB",
+      "orders": 517,
+      "late_orders": 54.0,
+      "item_value": 112586.82,
+      "freight": 25251.73,
+      "delivery_median": 18.0,
+      "delivery_p90": 35.0,
+      "late_rate": 0.1044487427,
+      "share_late": 0.0082644628,
+      "ci95_low": 0.0809387118,
+      "ci95_high": 0.1337935391,
+      "reviewed": 512,
+      "bad_reviews": 76.0,
+      "bad_review_rate": 0.1484375
+    },
+    {
+      "customer_state": "MT",
+      "orders": 886,
+      "late_orders": 53.0,
+      "item_value": 152191.62,
+      "freight": 29032.8,
+      "delivery_median": 16.0,
+      "delivery_p90": 28.0,
+      "late_rate": 0.0598194131,
+      "share_late": 0.0081114172,
+      "ci95_low": 0.0460224035,
+      "ci95_high": 0.077416955,
+      "reviewed": 879,
+      "bad_reviews": 112.0,
+      "bad_review_rate": 0.1274175199
+    },
+    {
+      "customer_state": "SE",
+      "orders": 335,
+      "late_orders": 51.0,
+      "item_value": 56574.19,
+      "freight": 13714.94,
+      "delivery_median": 18.0,
+      "delivery_p90": 35.0,
+      "late_rate": 0.152238806,
+      "share_late": 0.007805326,
+      "ci95_low": 0.1177271739,
+      "ci95_high": 0.1946356025,
+      "reviewed": 334,
+      "bad_reviews": 63.0,
+      "bad_review_rate": 0.1886227545
+    },
+    {
+      "customer_state": "RN",
+      "orders": 474,
+      "late_orders": 44.0,
+      "item_value": 82105.66,
+      "freight": 18609.12,
+      "delivery_median": 16.0,
+      "delivery_p90": 32.7,
+      "late_rate": 0.0928270042,
+      "share_late": 0.0067340067,
+      "ci95_low": 0.0698763821,
+      "ci95_high": 0.1223243094,
+      "reviewed": 471,
+      "bad_reviews": 61.0,
+      "bad_review_rate": 0.1295116773
+    },
+    {
+      "customer_state": "TO",
+      "orders": 274,
+      "late_orders": 27.0,
+      "item_value": 48402.51,
+      "freight": 11604.86,
+      "delivery_median": 16.0,
+      "delivery_p90": 28.0,
+      "late_rate": 0.098540146,
+      "share_late": 0.0041322314,
+      "ci95_low": 0.0686086544,
+      "ci95_high": 0.1395728714,
+      "reviewed": 273,
+      "bad_reviews": 33.0,
+      "bad_review_rate": 0.1208791209
+    },
+    {
+      "customer_state": "RO",
+      "orders": 243,
+      "late_orders": 7.0,
+      "item_value": 45682.76,
+      "freight": 11283.24,
+      "delivery_median": 18.0,
+      "delivery_p90": 29.0,
+      "late_rate": 0.0288065844,
+      "share_late": 0.0010713193,
+      "ci95_low": 0.0140225728,
+      "ci95_high": 0.0582564475,
+      "reviewed": 242,
+      "bad_reviews": 29.0,
+      "bad_review_rate": 0.1198347107
+    },
+    {
+      "customer_state": "RR",
+      "orders": 41,
+      "late_orders": 5.0,
+      "item_value": 7057.47,
+      "freight": 1982.05,
+      "delivery_median": 25.0,
+      "delivery_p90": 53.0,
+      "late_rate": 0.1219512195,
+      "share_late": 0.000765228,
+      "ci95_low": 0.0532333647,
+      "ci95_high": 0.2554421152,
+      "reviewed": 41,
+      "bad_reviews": 6.0,
+      "bad_review_rate": 0.1463414634
+    },
+    {
+      "customer_state": "AM",
+      "orders": 145,
+      "late_orders": 4.0,
+      "item_value": 22155.84,
+      "freight": 5429.63,
+      "delivery_median": 26.0,
+      "delivery_p90": 39.0,
+      "late_rate": 0.0275862069,
+      "share_late": 0.0006121824,
+      "ci95_low": 0.0107789029,
+      "ci95_high": 0.0687786271,
+      "reviewed": 144,
+      "bad_reviews": 19.0,
+      "bad_review_rate": 0.1319444444
+    },
+    {
+      "customer_state": "AC",
+      "orders": 80,
+      "late_orders": 3.0,
+      "item_value": 15930.97,
+      "freight": 3644.36,
+      "delivery_median": 18.0,
+      "delivery_p90": 31.2,
+      "late_rate": 0.0375,
+      "share_late": 0.0004591368,
+      "ci95_low": 0.0128345689,
+      "ci95_high": 0.1045472009,
+      "reviewed": 80,
+      "bad_reviews": 12.0,
+      "bad_review_rate": 0.15
+    },
+    {
+      "customer_state": "AP",
+      "orders": 67,
+      "late_orders": 2.0,
+      "item_value": 13374.81,
+      "freight": 2767.0,
+      "delivery_median": 25.0,
+      "delivery_p90": 34.4,
+      "late_rate": 0.0298507463,
+      "share_late": 0.0003060912,
+      "ci95_low": 0.0082246948,
+      "ci95_high": 0.1024655556,
+      "reviewed": 66,
+      "bad_reviews": 4.0,
+      "bad_review_rate": 0.0606060606
+    }
+  ],
+  "categories": [
+    {
+      "category": "health_beauty",
+      "units": 9465,
+      "orders": 8647,
+      "item_value": 1233131.72,
+      "freight": 178957.81,
+      "products": 2397,
+      "value_share": 0.0932671706,
+      "reviewed": 8567,
+      "late_rate": 0.0738881756,
+      "bad_review_rate": 0.1135753473
+    },
+    {
+      "category": "watches_gifts",
+      "units": 5859,
+      "orders": 5495,
+      "item_value": 1166176.98,
+      "freight": 98156.14,
+      "products": 1300,
+      "value_share": 0.0882030894,
+      "reviewed": 5436,
+      "late_rate": 0.0726637233,
+      "bad_review_rate": 0.1364974246
+    },
+    {
+      "category": "bed_bath_table",
+      "units": 10953,
+      "orders": 9272,
+      "item_value": 1023434.76,
+      "freight": 201774.5,
+      "products": 2991,
+      "value_share": 0.0774068681,
+      "reviewed": 9080,
+      "late_rate": 0.0731277533,
+      "bad_review_rate": 0.1577092511
+    },
+    {
+      "category": "sports_leisure",
+      "units": 8431,
+      "orders": 7530,
+      "item_value": 954852.55,
+      "freight": 163404.36,
+      "products": 2822,
+      "value_share": 0.0722196942,
+      "reviewed": 7448,
+      "late_rate": 0.0652524168,
+      "bad_review_rate": 0.1118421053
+    },
+    {
+      "category": "computers_accessories",
+      "units": 7644,
+      "orders": 6530,
+      "item_value": 888724.61,
+      "freight": 143999.16,
+      "products": 1600,
+      "value_share": 0.0672181475,
+      "reviewed": 6480,
+      "late_rate": 0.062808642,
+      "bad_review_rate": 0.1449074074
+    },
+    {
+      "category": "furniture_decor",
+      "units": 8160,
+      "orders": 6307,
+      "item_value": 711927.6900000001,
+      "freight": 168402.23,
+      "products": 2593,
+      "value_share": 0.0538462195,
+      "reviewed": 6143,
+      "late_rate": 0.0714634543,
+      "bad_review_rate": 0.1482988768
+    },
+    {
+      "category": "housewares",
+      "units": 6795,
+      "orders": 5743,
+      "item_value": 615628.69,
+      "freight": 142763.56,
+      "products": 2282,
+      "value_share": 0.046562703,
+      "reviewed": 5646,
+      "late_rate": 0.0531349628,
+      "bad_review_rate": 0.1149486362
+    },
+    {
+      "category": "cool_stuff",
+      "units": 3718,
+      "orders": 3559,
+      "item_value": 610204.1,
+      "freight": 81476.79,
+      "products": 770,
+      "value_share": 0.0461524174,
+      "reviewed": 3501,
+      "late_rate": 0.058269066,
+      "bad_review_rate": 0.1093973151
+    },
+    {
+      "category": "auto",
+      "units": 4140,
+      "orders": 3810,
+      "item_value": 578966.65,
+      "freight": 90488.1,
+      "products": 1853,
+      "value_share": 0.0437897918,
+      "reviewed": 3774,
+      "late_rate": 0.0723370429,
+      "bad_review_rate": 0.1277159512
+    },
+    {
+      "category": "toys",
+      "units": 4030,
+      "orders": 3804,
+      "item_value": 471286.48,
+      "freight": 75774.58,
+      "products": 1373,
+      "value_share": 0.0356454674,
+      "reviewed": 3757,
+      "late_rate": 0.0617513974,
+      "bad_review_rate": 0.1128560021
+    },
+    {
+      "category": "garden_tools",
+      "units": 4268,
+      "orders": 3448,
+      "item_value": 470495.28,
+      "freight": 96650.4,
+      "products": 725,
+      "value_share": 0.0355856255,
+      "reviewed": 3382,
+      "late_rate": 0.0653459491,
+      "bad_review_rate": 0.117090479
+    },
+    {
+      "category": "baby",
+      "units": 2982,
+      "orders": 2809,
+      "item_value": 400421.84,
+      "freight": 66305.81,
+      "products": 890,
+      "value_share": 0.0302856633,
+      "reviewed": 2737,
+      "late_rate": 0.079649251,
+      "bad_review_rate": 0.1381074169
+    },
+    {
+      "category": "perfumery",
+      "units": 3340,
+      "orders": 3086,
+      "item_value": 390144.65,
+      "freight": 53026.98,
+      "products": 857,
+      "value_share": 0.0295083543,
+      "reviewed": 3059,
+      "late_rate": 0.0653808434,
+      "bad_review_rate": 0.1157240928
+    },
+    {
+      "category": "telephony",
+      "units": 4430,
+      "orders": 4093,
+      "item_value": 309860.23,
+      "freight": 69342.39,
+      "products": 1112,
+      "value_share": 0.0234360908,
+      "reviewed": 4049,
+      "late_rate": 0.0708816992,
+      "bad_review_rate": 0.1392936528
+    },
+    {
+      "category": "office_furniture",
+      "units": 1668,
+      "orders": 1254,
+      "item_value": 268154.31,
+      "freight": 67057.05,
+      "products": 302,
+      "value_share": 0.0202816888,
+      "reviewed": 1242,
+      "late_rate": 0.0797101449,
+      "bad_review_rate": 0.2206119163
+    },
+    {
+      "category": "stationery",
+      "units": 2466,
+      "orders": 2264,
+      "item_value": 223788.69,
+      "freight": 45786.36,
+      "products": 831,
+      "value_share": 0.016926122,
+      "reviewed": 2231,
+      "late_rate": 0.0654415061,
+      "bad_review_rate": 0.0972658001
+    },
+    {
+      "category": "computers",
+      "units": 199,
+      "orders": 177,
+      "item_value": 218684.14,
+      "freight": 9665.62,
+      "products": 30,
+      "value_share": 0.0165400425,
+      "reviewed": 174,
+      "late_rate": 0.0459770115,
+      "bad_review_rate": 0.1149425287
+    },
+    {
+      "category": "pet_shop",
+      "units": 1924,
+      "orders": 1688,
+      "item_value": 211695.64,
+      "freight": 38918.56,
+      "products": 710,
+      "value_share": 0.0160114715,
+      "reviewed": 1673,
+      "late_rate": 0.0490137478,
+      "bad_review_rate": 0.1052002391
+    },
+    {
+      "category": "musical_instruments",
+      "units": 651,
+      "orders": 611,
+      "item_value": 184315.74,
+      "freight": 17871.38,
+      "products": 279,
+      "value_share": 0.0139406093,
+      "reviewed": 601,
+      "late_rate": 0.0765391015,
+      "bad_review_rate": 0.1148086522
+    },
+    {
+      "category": "small_appliances",
+      "units": 658,
+      "orders": 609,
+      "item_value": 182754.12,
+      "freight": 15354.35,
+      "products": 220,
+      "value_share": 0.0138224972,
+      "reviewed": 601,
+      "late_rate": 0.0465890183,
+      "bad_review_rate": 0.1131447587
+    },
+    {
+      "category": "Sin categoría",
+      "units": 1537,
+      "orders": 1392,
+      "item_value": 170726.63,
+      "freight": 26969.06,
+      "products": 584,
+      "value_share": 0.0129128052,
+      "reviewed": 1349,
+      "late_rate": 0.0719051149,
+      "bad_review_rate": 0.1653076353
+    },
+    {
+      "category": "electronics",
+      "units": 2729,
+      "orders": 2517,
+      "item_value": 155043.93,
+      "freight": 45679.16,
+      "products": 507,
+      "value_share": 0.0117266537,
+      "reviewed": 2483,
+      "late_rate": 0.0765203383,
+      "bad_review_rate": 0.1304873137
+    },
+    {
+      "category": "fashion_bags_accessories",
+      "units": 1985,
+      "orders": 1820,
+      "item_value": 149329.39,
+      "freight": 30558.9,
+      "products": 829,
+      "value_share": 0.0112944379,
+      "reviewed": 1803,
+      "late_rate": 0.055463117,
+      "bad_review_rate": 0.1014975042
+    },
+    {
+      "category": "consoles_games",
+      "units": 1089,
+      "orders": 1018,
+      "item_value": 148003.37,
+      "freight": 19094.36,
+      "products": 300,
+      "value_share": 0.0111941452,
+      "reviewed": 1004,
+      "late_rate": 0.0587649402,
+      "bad_review_rate": 0.1105577689
+    },
+    {
+      "category": "construction_tools_construction",
+      "units": 916,
+      "orders": 736,
+      "item_value": 142108.49,
+      "freight": 20273.52,
+      "products": 393,
+      "value_share": 0.0107482896,
+      "reviewed": 719,
+      "late_rate": 0.0723226704,
+      "bad_review_rate": 0.1265646732
+    },
+    {
+      "category": "luggage_accessories",
+      "units": 1077,
+      "orders": 1019,
+      "item_value": 138701.63,
+      "freight": 30076.49,
+      "products": 346,
+      "value_share": 0.0104906138,
+      "reviewed": 1009,
+      "late_rate": 0.0416253717,
+      "bad_review_rate": 0.0812685828
+    },
+    {
+      "category": "home_appliances_2",
+      "units": 231,
+      "orders": 227,
+      "item_value": 107953.95,
+      "freight": 10254.57,
+      "products": 88,
+      "value_share": 0.0081650316,
+      "reviewed": 226,
+      "late_rate": 0.0619469027,
+      "bad_review_rate": 0.1238938053
+    },
+    {
+      "category": "home_construction",
+      "units": 596,
+      "orders": 483,
+      "item_value": 81407.57,
+      "freight": 13614.8,
+      "products": 221,
+      "value_share": 0.0061572122,
+      "reviewed": 470,
+      "late_rate": 0.0617021277,
+      "bad_review_rate": 0.1595744681
+    },
+    {
+      "category": "home_appliances",
+      "units": 754,
+      "orders": 747,
+      "item_value": 78832.48,
+      "freight": 14469.3,
+      "products": 364,
+      "value_share": 0.0059624469,
+      "reviewed": 744,
+      "late_rate": 0.0443548387,
+      "bad_review_rate": 0.1075268817
+    },
+    {
+      "category": "agro_industry_and_commerce",
+      "units": 206,
+      "orders": 177,
+      "item_value": 70566.1,
+      "freight": 5637.2,
+      "products": 71,
+      "value_share": 0.0053372242,
+      "reviewed": 177,
+      "late_rate": 0.0395480226,
+      "bad_review_rate": 0.1242937853
+    },
+    {
+      "category": "furniture_living_room",
+      "units": 495,
+      "orders": 414,
+      "item_value": 67350.7,
+      "freight": 17694.37,
+      "products": 152,
+      "value_share": 0.0050940294,
+      "reviewed": 403,
+      "late_rate": 0.0719602978,
+      "bad_review_rate": 0.1389578164
+    },
+    {
+      "category": "home_confort",
+      "units": 429,
+      "orders": 392,
+      "item_value": 58008.45,
+      "freight": 8429.77,
+      "products": 111,
+      "value_share": 0.004387434,
+      "reviewed": 379,
+      "late_rate": 0.0976253298,
+      "bad_review_rate": 0.1820580475
+    },
+    {
+      "category": "fixed_telephony",
+      "units": 255,
+      "orders": 212,
+      "item_value": 55315.21,
+      "freight": 4501.33,
+      "products": 113,
+      "value_share": 0.0041837324,
+      "reviewed": 209,
+      "late_rate": 0.043062201,
+      "bad_review_rate": 0.1674641148
+    },
+    {
+      "category": "air_conditioning",
+      "units": 289,
+      "orders": 246,
+      "item_value": 53323.56,
+      "freight": 6530.99,
+      "products": 121,
+      "value_share": 0.0040330952,
+      "reviewed": 241,
+      "late_rate": 0.0373443983,
+      "bad_review_rate": 0.1410788382
+    },
+    {
+      "category": "audio",
+      "units": 362,
+      "orders": 348,
+      "item_value": 50570.6,
+      "freight": 5684.72,
+      "products": 58,
+      "value_share": 0.0038248767,
+      "reviewed": 341,
+      "late_rate": 0.1173020528,
+      "bad_review_rate": 0.2140762463
+    },
+    {
+      "category": "small_appliances_home_oven_and_coffee",
+      "units": 73,
+      "orders": 72,
+      "item_value": 46589.56,
+      "freight": 2656.34,
+      "products": 30,
+      "value_share": 0.0035237731,
+      "reviewed": 72,
+      "late_rate": 0.0555555556,
+      "bad_review_rate": 0.0694444444
+    },
+    {
+      "category": "kitchen_dining_laundry_garden_furniture",
+      "units": 274,
+      "orders": 241,
+      "item_value": 45531.98,
+      "freight": 11540.99,
+      "products": 92,
+      "value_share": 0.0034437837,
+      "reviewed": 235,
+      "late_rate": 0.0468085106,
+      "bad_review_rate": 0.1063829787
+    },
+    {
+      "category": "books_general_interest",
+      "units": 537,
+      "orders": 496,
+      "item_value": 45302.15,
+      "freight": 8880.39,
+      "products": 207,
+      "value_share": 0.0034264007,
+      "reviewed": 488,
+      "late_rate": 0.0635245902,
+      "bad_review_rate": 0.0614754098
+    },
+    {
+      "category": "construction_tools_lights",
+      "units": 301,
+      "orders": 242,
+      "item_value": 39957.0,
+      "freight": 7490.14,
+      "products": 77,
+      "value_share": 0.0030221235,
+      "reviewed": 227,
+      "late_rate": 0.0660792952,
+      "bad_review_rate": 0.0881057269
+    },
+    {
+      "category": "construction_tools_safety",
+      "units": 183,
+      "orders": 159,
+      "item_value": 38773.22,
+      "freight": 3730.8,
+      "products": 88,
+      "value_share": 0.002932589,
+      "reviewed": 153,
+      "late_rate": 0.0261437908,
+      "bad_review_rate": 0.1568627451
+    },
+    {
+      "category": "industry_commerce_and_business",
+      "units": 265,
+      "orders": 232,
+      "item_value": 38498.81,
+      "freight": 7580.53,
+      "products": 68,
+      "value_share": 0.0029118342,
+      "reviewed": 227,
+      "late_rate": 0.0660792952,
+      "bad_review_rate": 0.0969162996
+    },
+    {
+      "category": "food",
+      "units": 499,
+      "orders": 441,
+      "item_value": 28731.15,
+      "freight": 7063.53,
+      "products": 79,
+      "value_share": 0.0021730631,
+      "reviewed": 432,
+      "late_rate": 0.0694444444,
+      "bad_review_rate": 0.099537037
+    },
+    {
+      "category": "market_place",
+      "units": 305,
+      "orders": 274,
+      "item_value": 27795.77,
+      "freight": 5318.61,
+      "products": 99,
+      "value_share": 0.0021023162,
+      "reviewed": 266,
+      "late_rate": 0.0413533835,
+      "bad_review_rate": 0.1090225564
+    },
+    {
+      "category": "costruction_tools_garden",
+      "units": 232,
+      "orders": 190,
+      "item_value": 25096.28,
+      "freight": 5187.66,
+      "products": 86,
+      "value_share": 0.0018981419,
+      "reviewed": 187,
+      "late_rate": 0.0534759358,
+      "bad_review_rate": 0.1122994652
+    },
+    {
+      "category": "art",
+      "units": 197,
+      "orders": 195,
+      "item_value": 23657.3,
+      "freight": 3828.23,
+      "products": 52,
+      "value_share": 0.0017893056,
+      "reviewed": 191,
+      "late_rate": 0.0628272251,
+      "bad_review_rate": 0.1413612565
+    },
+    {
+      "category": "fashion_shoes",
+      "units": 257,
+      "orders": 235,
+      "item_value": 23001.46,
+      "freight": 4813.37,
+      "products": 170,
+      "value_share": 0.0017397015,
+      "reviewed": 229,
+      "late_rate": 0.0436681223,
+      "bad_review_rate": 0.1048034934
+    },
+    {
+      "category": "drinks",
+      "units": 361,
+      "orders": 287,
+      "item_value": 21529.84,
+      "freight": 5441.27,
+      "products": 80,
+      "value_share": 0.0016283964,
+      "reviewed": 282,
+      "late_rate": 0.0531914894,
+      "bad_review_rate": 0.0992907801
+    },
+    {
+      "category": "signaling_and_security",
+      "units": 197,
+      "orders": 138,
+      "item_value": 21315.05,
+      "freight": 6477.54,
+      "products": 91,
+      "value_share": 0.0016121509,
+      "reviewed": 136,
+      "late_rate": 0.0367647059,
+      "bad_review_rate": 0.1102941176
+    },
+    {
+      "category": "furniture_bedroom",
+      "units": 103,
+      "orders": 90,
+      "item_value": 19051.8,
+      "freight": 4327.42,
+      "products": 43,
+      "value_share": 0.0014409714,
+      "reviewed": 90,
+      "late_rate": 0.0666666667,
+      "bad_review_rate": 0.1222222222
+    },
+    {
+      "category": "books_technical",
+      "units": 263,
+      "orders": 256,
+      "item_value": 18702.23,
+      "freight": 4198.84,
+      "products": 122,
+      "value_share": 0.0014145318,
+      "reviewed": 253,
+      "late_rate": 0.0830039526,
+      "bad_review_rate": 0.0948616601
+    },
+    {
+      "category": "costruction_tools_tools",
+      "units": 103,
+      "orders": 97,
+      "item_value": 15903.95,
+      "freight": 2030.22,
+      "products": 39,
+      "value_share": 0.0012028856,
+      "reviewed": 94,
+      "late_rate": 0.0531914894,
+      "bad_review_rate": 0.085106383
+    },
+    {
+      "category": "food_drink",
+      "units": 269,
+      "orders": 221,
+      "item_value": 14942.88,
+      "freight": 4394.89,
+      "products": 99,
+      "value_share": 0.0011301957,
+      "reviewed": 219,
+      "late_rate": 0.0365296804,
+      "bad_review_rate": 0.0410958904
+    },
+    {
+      "category": "fashion_male_clothing",
+      "units": 125,
+      "orders": 106,
+      "item_value": 10452.33,
+      "freight": 2062.62,
+      "products": 89,
+      "value_share": 0.0007905556,
+      "reviewed": 105,
+      "late_rate": 0.0380952381,
+      "bad_review_rate": 0.2285714286
+    },
+    {
+      "category": "fashion_underwear_beach",
+      "units": 127,
+      "orders": 117,
+      "item_value": 9305.95,
+      "freight": 1854.07,
+      "products": 52,
+      "value_share": 0.0007038499,
+      "reviewed": 116,
+      "late_rate": 0.0948275862,
+      "bad_review_rate": 0.1637931034
+    },
+    {
+      "category": "christmas_supplies",
+      "units": 150,
+      "orders": 125,
+      "item_value": 8737.84,
+      "freight": 3190.91,
+      "products": 63,
+      "value_share": 0.0006608812,
+      "reviewed": 122,
+      "late_rate": 0.0737704918,
+      "bad_review_rate": 0.1147540984
+    },
+    {
+      "category": "tablets_printing_image",
+      "units": 83,
+      "orders": 79,
+      "item_value": 7528.41,
+      "freight": 1226.2,
+      "products": 9,
+      "value_share": 0.0005694067,
+      "reviewed": 76,
+      "late_rate": 0.0394736842,
+      "bad_review_rate": 0.1315789474
+    },
+    {
+      "category": "cine_photo",
+      "units": 70,
+      "orders": 63,
+      "item_value": 6674.47,
+      "freight": 1227.71,
+      "products": 26,
+      "value_share": 0.0005048195,
+      "reviewed": 62,
+      "late_rate": 0.064516129,
+      "bad_review_rate": 0.0967741935
+    },
+    {
+      "category": "music",
+      "units": 38,
+      "orders": 38,
+      "item_value": 6034.35,
+      "freight": 690.51,
+      "products": 27,
+      "value_share": 0.0004564044,
+      "reviewed": 36,
+      "late_rate": 0.0555555556,
+      "bad_review_rate": 0.0555555556
+    },
+    {
+      "category": "dvds_blu_ray",
+      "units": 61,
+      "orders": 56,
+      "item_value": 4542.59,
+      "freight": 1227.25,
+      "products": 46,
+      "value_share": 0.000343576,
+      "reviewed": 55,
+      "late_rate": 0.0727272727,
+      "bad_review_rate": 0.1454545455
+    },
+    {
+      "category": "party_supplies",
+      "units": 42,
+      "orders": 38,
+      "item_value": 4465.19,
+      "freight": 820.19,
+      "products": 25,
+      "value_share": 0.0003377219,
+      "reviewed": 37,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.1621621622
+    },
+    {
+      "category": "books_imported",
+      "units": 57,
+      "orders": 50,
+      "item_value": 4418.86,
+      "freight": 732.08,
+      "products": 30,
+      "value_share": 0.0003342178,
+      "reviewed": 50,
+      "late_rate": 0.04,
+      "bad_review_rate": 0.1
+    },
+    {
+      "category": "furniture_mattress_and_upholstery",
+      "units": 37,
+      "orders": 37,
+      "item_value": 4323.38,
+      "freight": 1581.37,
+      "products": 10,
+      "value_share": 0.0003269962,
+      "reviewed": 37,
+      "late_rate": 0.1351351351,
+      "bad_review_rate": 0.1891891892
+    },
+    {
+      "category": "portateis_cozinha_e_preparadores_de_alimentos",
+      "units": 14,
+      "orders": 13,
+      "item_value": 3933.63,
+      "freight": 294.42,
+      "products": 9,
+      "value_share": 0.0002975177,
+      "reviewed": 13,
+      "late_rate": 0.0769230769,
+      "bad_review_rate": 0.2307692308
+    },
+    {
+      "category": "fashio_female_clothing",
+      "units": 45,
+      "orders": 36,
+      "item_value": 2634.94,
+      "freight": 583.5,
+      "products": 26,
+      "value_share": 0.0001992921,
+      "reviewed": 35,
+      "late_rate": 0.0571428571,
+      "bad_review_rate": 0.1428571429
+    },
+    {
+      "category": "fashion_sport",
+      "units": 29,
+      "orders": 26,
+      "item_value": 2094.52,
+      "freight": 563.03,
+      "products": 19,
+      "value_share": 0.0001584178,
+      "reviewed": 25,
+      "late_rate": 0.04,
+      "bad_review_rate": 0.08
+    },
+    {
+      "category": "la_cuisine",
+      "units": 14,
+      "orders": 13,
+      "item_value": 2054.99,
+      "freight": 333.55,
+      "products": 10,
+      "value_share": 0.0001554279,
+      "reviewed": 12,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.1666666667
+    },
+    {
+      "category": "arts_and_craftmanship",
+      "units": 24,
+      "orders": 23,
+      "item_value": 1814.01,
+      "freight": 370.13,
+      "products": 19,
+      "value_share": 0.0001372015,
+      "reviewed": 22,
+      "late_rate": 0.0454545455,
+      "bad_review_rate": 0.0909090909
+    },
+    {
+      "category": "diapers_and_hygiene",
+      "units": 37,
+      "orders": 25,
+      "item_value": 1500.79,
+      "freight": 545.4,
+      "products": 11,
+      "value_share": 0.0001135113,
+      "reviewed": 25,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.12
+    },
+    {
+      "category": "pc_gamer",
+      "units": 8,
+      "orders": 7,
+      "item_value": 1306.95,
+      "freight": 123.15,
+      "products": 2,
+      "value_share": 9.88504e-05,
+      "reviewed": 7,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.2857142857
+    },
+    {
+      "category": "flowers",
+      "units": 33,
+      "orders": 29,
+      "item_value": 1110.04,
+      "freight": 488.87,
+      "products": 14,
+      "value_share": 8.39572e-05,
+      "reviewed": 28,
+      "late_rate": 0.0357142857,
+      "bad_review_rate": 0.0714285714
+    },
+    {
+      "category": "home_comfort_2",
+      "units": 30,
+      "orders": 24,
+      "item_value": 760.27,
+      "freight": 410.31,
+      "products": 5,
+      "value_share": 5.75026e-05,
+      "reviewed": 21,
+      "late_rate": 0.1428571429,
+      "bad_review_rate": 0.1904761905
+    },
+    {
+      "category": "cds_dvds_musicals",
+      "units": 14,
+      "orders": 12,
+      "item_value": 730.0,
+      "freight": 224.99,
+      "products": 1,
+      "value_share": 5.52131e-05,
+      "reviewed": 12,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.0
+    },
+    {
+      "category": "fashion_childrens_clothes",
+      "units": 7,
+      "orders": 7,
+      "item_value": 519.95,
+      "freight": 78.72,
+      "products": 4,
+      "value_share": 3.93261e-05,
+      "reviewed": 7,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.0
+    },
+    {
+      "category": "security_and_services",
+      "units": 2,
+      "orders": 2,
+      "item_value": 283.29,
+      "freight": 41.22,
+      "products": 2,
+      "value_share": 2.14265e-05,
+      "reviewed": 2,
+      "late_rate": 0.0,
+      "bad_review_rate": 0.5
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2016-09",
+      "orders": 1,
+      "late_orders": 1.0,
+      "item_value": 134.97,
+      "freight": 8.49,
+      "late_rate": 1.0
+    },
+    {
+      "month": "2016-10",
+      "orders": 265,
+      "late_orders": 2.0,
+      "item_value": 40325.11,
+      "freight": 6165.55,
+      "late_rate": 0.0075471698
+    },
+    {
+      "month": "2016-12",
+      "orders": 1,
+      "late_orders": 0.0,
+      "item_value": 10.9,
+      "freight": 8.72,
+      "late_rate": 0.0
+    },
+    {
+      "month": "2017-01",
+      "orders": 750,
+      "late_orders": 22.0,
+      "item_value": 111798.36,
+      "freight": 15684.01,
+      "late_rate": 0.0293333333
+    },
+    {
+      "month": "2017-02",
+      "orders": 1653,
+      "late_orders": 49.0,
+      "item_value": 234223.4,
+      "freight": 37015.92,
+      "late_rate": 0.0296430732
+    },
+    {
+      "month": "2017-03",
+      "orders": 2546,
+      "late_orders": 116.0,
+      "item_value": 359198.85,
+      "freight": 55132.1,
+      "late_rate": 0.0455616654
+    },
+    {
+      "month": "2017-04",
+      "orders": 2303,
+      "late_orders": 151.0,
+      "item_value": 340669.68,
+      "freight": 50142.72,
+      "late_rate": 0.0655666522
+    },
+    {
+      "month": "2017-05",
+      "orders": 3545,
+      "late_orders": 106.0,
+      "item_value": 489159.25,
+      "freight": 77498.15,
+      "late_rate": 0.0299012694
+    },
+    {
+      "month": "2017-06",
+      "orders": 3135,
+      "late_orders": 95.0,
+      "item_value": 421923.37,
+      "freight": 68127.0,
+      "late_rate": 0.0303030303
+    },
+    {
+      "month": "2017-07",
+      "orders": 3872,
+      "late_orders": 108.0,
+      "item_value": 481604.52,
+      "freight": 84694.56,
+      "late_rate": 0.027892562
+    },
+    {
+      "month": "2017-08",
+      "orders": 4193,
+      "late_orders": 122.0,
+      "item_value": 554699.7,
+      "freight": 91132.66,
+      "late_rate": 0.0290961126
+    },
+    {
+      "month": "2017-09",
+      "orders": 4150,
+      "late_orders": 182.0,
+      "item_value": 607399.67,
+      "freight": 93677.82,
+      "late_rate": 0.0438554217
+    },
+    {
+      "month": "2017-10",
+      "orders": 4478,
+      "late_orders": 187.0,
+      "item_value": 648247.65,
+      "freight": 102869.36,
+      "late_rate": 0.0417597142
+    },
+    {
+      "month": "2017-11",
+      "orders": 7288,
+      "late_orders": 904.0,
+      "item_value": 987648.07,
+      "freight": 165581.3,
+      "late_rate": 0.124039517
+    },
+    {
+      "month": "2017-12",
+      "orders": 5513,
+      "late_orders": 411.0,
+      "item_value": 726033.1900000001,
+      "freight": 117045.1,
+      "late_rate": 0.0745510611
+    },
+    {
+      "month": "2018-01",
+      "orders": 7069,
+      "late_orders": 403.0,
+      "item_value": 924645.0,
+      "freight": 153242.46,
+      "late_rate": 0.057009478
+    },
+    {
+      "month": "2018-02",
+      "orders": 6555,
+      "late_orders": 926.0,
+      "item_value": 826437.13,
+      "freight": 139731.28,
+      "late_rate": 0.141266209
+    },
+    {
+      "month": "2018-03",
+      "orders": 7003,
+      "late_orders": 1328.0,
+      "item_value": 953356.25,
+      "freight": 167241.99,
+      "late_rate": 0.1896330144
+    },
+    {
+      "month": "2018-04",
+      "orders": 6798,
+      "late_orders": 306.0,
+      "item_value": 973534.09,
+      "freight": 159344.84,
+      "late_rate": 0.0450132392
+    },
+    {
+      "month": "2018-05",
+      "orders": 6749,
+      "late_orders": 443.0,
+      "item_value": 977544.6900000001,
+      "freight": 151229.83,
+      "late_rate": 0.065639354
+    },
+    {
+      "month": "2018-06",
+      "orders": 6096,
+      "late_orders": 71.0,
+      "item_value": 855591.97,
+      "freight": 155856.99,
+      "late_rate": 0.0116469816
+    },
+    {
+      "month": "2018-07",
+      "orders": 6156,
+      "late_orders": 208.0,
+      "item_value": 867486.47,
+      "freight": 159800.05,
+      "late_rate": 0.0337881741
+    },
+    {
+      "month": "2018-08",
+      "orders": 6351,
+      "late_orders": 393.0,
+      "item_value": 838576.64,
+      "freight": 146915.0,
+      "late_rate": 0.0618800189
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Recurrentes por reactivar",
+      "customers": 2185,
+      "orders": 4588,
+      "item_value": 562418.08
+    },
+    {
+      "segment": "Recurrentes recientes",
+      "customers": 616,
+      "orders": 1333,
+      "item_value": 165990.67
+    },
+    {
+      "segment": "Una compra antigua",
+      "customers": 72653,
+      "orders": 72653,
+      "item_value": 10012042.57
+    },
+    {
+      "segment": "Una compra reciente",
+      "customers": 17904,
+      "orders": 17904,
+      "item_value": 2481046.79
+    }
+  ],
+  "rfm_validation": {
+    "training": [
+      "2017-01-01",
+      "2017-12-31"
+    ],
+    "test": [
+      "2018-01-01",
+      "2018-03-31"
+    ],
+    "groups": [
+      {
+        "group": "Bajo",
+        "customers": 14046,
+        "future_active": 85,
+        "future_value": 0.6897550904,
+        "active_rate": 0.0060515449
+      },
+      {
+        "group": "Intermedio",
+        "customers": 14045,
+        "future_active": 92,
+        "future_value": 0.8015606978,
+        "active_rate": 0.0065503738
+      },
+      {
+        "group": "Alto",
+        "customers": 14045,
+        "future_active": 128,
+        "future_value": 1.2365468138,
+        "active_rate": 0.0091135635
+      }
+    ]
+  },
+  "reference_regions": [
+    {
+      "customer_state": "SP",
+      "orders": 5876,
+      "late_orders": 385.0,
+      "item_value": 708913.97
+    },
+    {
+      "customer_state": "RJ",
+      "orders": 1419,
+      "late_orders": 59.0,
+      "item_value": 190803.95
+    },
+    {
+      "customer_state": "MG",
+      "orders": 1344,
+      "late_orders": 20.0,
+      "item_value": 187636.55
+    },
+    {
+      "customer_state": "BA",
+      "orders": 404,
+      "late_orders": 16.0,
+      "item_value": 62982.86
+    },
+    {
+      "customer_state": "PR",
+      "orders": 641,
+      "late_orders": 16.0,
+      "item_value": 83609.35
+    },
+    {
+      "customer_state": "RS",
+      "orders": 601,
+      "late_orders": 14.0,
+      "item_value": 82177.61
+    },
+    {
+      "customer_state": "MS",
+      "orders": 84,
+      "late_orders": 12.0,
+      "item_value": 12362.26
+    },
+    {
+      "customer_state": "PE",
+      "orders": 219,
+      "late_orders": 12.0,
+      "item_value": 36007.27
+    },
+    {
+      "customer_state": "DF",
+      "orders": 308,
+      "late_orders": 12.0,
+      "item_value": 42567.04
+    },
+    {
+      "customer_state": "SC",
+      "orders": 396,
+      "late_orders": 10.0,
+      "item_value": 63144.92
+    },
+    {
+      "customer_state": "MA",
+      "orders": 68,
+      "late_orders": 9.0,
+      "item_value": 10039.74
+    },
+    {
+      "customer_state": "ES",
+      "orders": 225,
+      "late_orders": 9.0,
+      "item_value": 46448.4
+    },
+    {
+      "customer_state": "GO",
+      "orders": 229,
+      "late_orders": 8.0,
+      "item_value": 38532.29
+    },
+    {
+      "customer_state": "AL",
+      "orders": 38,
+      "late_orders": 4.0,
+      "item_value": 6109.61
+    },
+    {
+      "customer_state": "PB",
+      "orders": 79,
+      "late_orders": 4.0,
+      "item_value": 22858.31
+    },
+    {
+      "customer_state": "PA",
+      "orders": 100,
+      "late_orders": 3.0,
+      "item_value": 22124.72
+    },
+    {
+      "customer_state": "TO",
+      "orders": 35,
+      "late_orders": 3.0,
+      "item_value": 4539.64
+    },
+    {
+      "customer_state": "SE",
+      "orders": 49,
+      "late_orders": 2.0,
+      "item_value": 8877.39
+    },
+    {
+      "customer_state": "PI",
+      "orders": 52,
+      "late_orders": 2.0,
+      "item_value": 9856.7
+    },
+    {
+      "customer_state": "CE",
+      "orders": 139,
+      "late_orders": 1.0,
+      "item_value": 22944.46
+    },
+    {
+      "customer_state": "AP",
+      "orders": 8,
+      "late_orders": 0.0,
+      "item_value": 1544.84
+    },
+    {
+      "customer_state": "AC",
+      "orders": 7,
+      "late_orders": 0.0,
+      "item_value": 1916.66
+    },
+    {
+      "customer_state": "AM",
+      "orders": 22,
+      "late_orders": 0.0,
+      "item_value": 2385.61
+    },
+    {
+      "customer_state": "MT",
+      "orders": 86,
+      "late_orders": 0.0,
+      "item_value": 15218.88
+    },
+    {
+      "customer_state": "RR",
+      "orders": 5,
+      "late_orders": 0.0,
+      "item_value": 1514.7
+    },
+    {
+      "customer_state": "RN",
+      "orders": 49,
+      "late_orders": 0.0,
+      "item_value": 13651.8
+    },
+    {
+      "customer_state": "RO",
+      "orders": 24,
+      "late_orders": 0.0,
+      "item_value": 7293.58
+    }
+  ],
+  "risk_model": {
+    "method": "Regresión logística regularizada; variables disponibles al comprar; codificación e imputación ajustadas solo con entrenamiento.",
+    "features": [
+      "promise_days",
+      "log_value",
+      "log_weight",
+      "freight_share",
+      "units",
+      "seller_count",
+      "customer_state",
+      "category",
+      "purchase_weekday",
+      "same_state"
+    ],
+    "exclusions": [
+      "reseña",
+      "fecha de entrega real",
+      "días de retraso",
+      "estado final"
+    ],
+    "validations": [
+      {
+        "name": "Prueba temporal 1",
+        "training_start": "2017-01-05",
+        "training_end": "2017-12-28",
+        "test_start": "2018-01-01",
+        "test_end": "2018-06-30",
+        "train_orders": 40930,
+        "test_orders": 40270,
+        "test_late": 3477,
+        "auc": 0.69674306959375,
+        "average_precision": 0.1865635203250113,
+        "brier": 0.07784678463448634,
+        "baseline_brier": 0.08076150735227963,
+        "baseline_rate": 0.08634219021604171,
+        "top_decile_orders": 4027,
+        "top_decile_late": 908,
+        "top_decile_precision": 0.22547802334243855,
+        "top_decile_recall": 0.2611446649410411,
+        "top_decile_lift": 2.6114466494104116,
+        "calibration": [
+          {
+            "quintile": 0,
+            "orders": 8054,
+            "predicted": 0.0113899971,
+            "observed": 0.0243357338
+          },
+          {
+            "quintile": 1,
+            "orders": 8054,
+            "predicted": 0.0226867159,
+            "observed": 0.0525204867
+          },
+          {
+            "quintile": 2,
+            "orders": 8054,
+            "predicted": 0.0331280694,
+            "observed": 0.0751179538
+          },
+          {
+            "quintile": 3,
+            "orders": 8054,
+            "predicted": 0.0480753292,
+            "observed": 0.0934939161
+          },
+          {
+            "quintile": 4,
+            "orders": 8054,
+            "predicted": 0.0967623831,
+            "observed": 0.1862428607
+          }
+        ]
+      },
+      {
+        "name": "Prueba temporal 2",
+        "training_start": "2017-01-05",
+        "training_end": "2018-06-29",
+        "test_start": "2018-07-01",
+        "test_end": "2018-08-29",
+        "train_orders": 81991,
+        "test_orders": 12507,
+        "test_late": 601,
+        "auc": 0.6083508280197096,
+        "average_precision": 0.07328696909775029,
+        "brier": 0.05494985105438658,
+        "baseline_brier": 0.046281601600315844,
+        "baseline_rate": 0.04805309026944911,
+        "top_decile_orders": 1251,
+        "top_decile_late": 102,
+        "top_decile_precision": 0.0815347721822542,
+        "top_decile_recall": 0.16971713810316139,
+        "top_decile_lift": 1.6967643854965946,
+        "calibration": [
+          {
+            "quintile": 0,
+            "orders": 2502,
+            "predicted": 0.0343496673,
+            "observed": 0.018784972
+          },
+          {
+            "quintile": 1,
+            "orders": 2501,
+            "predicted": 0.0648870131,
+            "observed": 0.0331867253
+          },
+          {
+            "quintile": 2,
+            "orders": 2501,
+            "predicted": 0.0925100892,
+            "observed": 0.0647740904
+          },
+          {
+            "quintile": 3,
+            "orders": 2501,
+            "predicted": 0.1342582335,
+            "observed": 0.0615753699
+          },
+          {
+            "quintile": 4,
+            "orders": 2502,
+            "predicted": 0.2575193786,
+            "observed": 0.0619504396
+          }
+        ]
+      }
+    ]
+  },
+  "monthly_association": [
+    {
+      "month": "2017-01",
+      "late_reviewed": 21,
+      "punctual_reviewed": 720,
+      "bad_late": 0.7142857142857143,
+      "bad_punctual": 0.10277777777777777
+    },
+    {
+      "month": "2017-02",
+      "late_reviewed": 42,
+      "punctual_reviewed": 1601,
+      "bad_late": 0.6904761904761905,
+      "bad_punctual": 0.09556527170518427
+    },
+    {
+      "month": "2017-03",
+      "late_reviewed": 113,
+      "punctual_reviewed": 2414,
+      "bad_late": 0.584070796460177,
+      "bad_punctual": 0.09072079536039768
+    },
+    {
+      "month": "2017-04",
+      "late_reviewed": 147,
+      "punctual_reviewed": 2143,
+      "bad_late": 0.5918367346938775,
+      "bad_punctual": 0.09659356042930471
+    },
+    {
+      "month": "2017-05",
+      "late_reviewed": 99,
+      "punctual_reviewed": 3418,
+      "bad_late": 0.494949494949495,
+      "bad_punctual": 0.08923346986541837
+    },
+    {
+      "month": "2017-06",
+      "late_reviewed": 92,
+      "punctual_reviewed": 3019,
+      "bad_late": 0.5652173913043478,
+      "bad_punctual": 0.09274594236502152
+    },
+    {
+      "month": "2017-07",
+      "late_reviewed": 105,
+      "punctual_reviewed": 3737,
+      "bad_late": 0.6476190476190476,
+      "bad_punctual": 0.08482740165908483
+    },
+    {
+      "month": "2017-08",
+      "late_reviewed": 121,
+      "punctual_reviewed": 4044,
+      "bad_late": 0.5289256198347108,
+      "bad_punctual": 0.08184965380811078
+    },
+    {
+      "month": "2017-09",
+      "late_reviewed": 177,
+      "punctual_reviewed": 3941,
+      "bad_late": 0.5310734463276836,
+      "bad_punctual": 0.08348134991119005
+    },
+    {
+      "month": "2017-10",
+      "late_reviewed": 179,
+      "punctual_reviewed": 4267,
+      "bad_late": 0.5418994413407822,
+      "bad_punctual": 0.09233653620810874
+    },
+    {
+      "month": "2017-11",
+      "late_reviewed": 887,
+      "punctual_reviewed": 6350,
+      "bad_late": 0.6459977452085682,
+      "bad_punctual": 0.09874015748031496
+    },
+    {
+      "month": "2017-12",
+      "late_reviewed": 401,
+      "punctual_reviewed": 5060,
+      "bad_late": 0.685785536159601,
+      "bad_punctual": 0.1007905138339921
+    },
+    {
+      "month": "2018-01",
+      "late_reviewed": 396,
+      "punctual_reviewed": 6617,
+      "bad_late": 0.702020202020202,
+      "bad_punctual": 0.10337010729938038
+    },
+    {
+      "month": "2018-02",
+      "late_reviewed": 912,
+      "punctual_reviewed": 5595,
+      "bad_late": 0.7203947368421053,
+      "bad_punctual": 0.1065236818588025
+    },
+    {
+      "month": "2018-03",
+      "late_reviewed": 1296,
+      "punctual_reviewed": 5652,
+      "bad_late": 0.6766975308641975,
+      "bad_punctual": 0.1045647558386412
+    },
+    {
+      "month": "2018-04",
+      "late_reviewed": 297,
+      "punctual_reviewed": 6455,
+      "bad_late": 0.6262626262626263,
+      "bad_punctual": 0.09419054996127034
+    },
+    {
+      "month": "2018-05",
+      "late_reviewed": 437,
+      "punctual_reviewed": 6285,
+      "bad_late": 0.4668192219679634,
+      "bad_punctual": 0.08289578361177406
+    },
+    {
+      "month": "2018-06",
+      "late_reviewed": 71,
+      "punctual_reviewed": 6001,
+      "bad_late": 0.6056338028169014,
+      "bad_punctual": 0.09381769705049159
+    },
+    {
+      "month": "2018-07",
+      "late_reviewed": 200,
+      "punctual_reviewed": 5918,
+      "bad_late": 0.5,
+      "bad_punctual": 0.08296721865495099
+    },
+    {
+      "month": "2018-08",
+      "late_reviewed": 385,
+      "punctual_reviewed": 5945,
+      "bad_late": 0.42597402597402595,
+      "bad_punctual": 0.07401177460050462
+    }
+  ],
+  "freight_segments": [
+    {
+      "freight_group": "Q1",
+      "orders": 23957,
+      "freight_share": 0.0768376717,
+      "late_rate": 0.0665358768,
+      "bad_rate": 0.1233459949
+    },
+    {
+      "freight_group": "Q2",
+      "orders": 23959,
+      "freight_share": 0.1489585048,
+      "late_rate": 0.0645269001,
+      "bad_rate": 0.123961768
+    },
+    {
+      "freight_group": "Q3",
+      "orders": 23954,
+      "freight_share": 0.2250886448,
+      "late_rate": 0.0665442097,
+      "bad_rate": 0.1302913918
+    },
+    {
+      "freight_group": "Q4",
+      "orders": 23954,
+      "freight_share": 0.3851335867,
+      "late_rate": 0.0687567838,
+      "bad_rate": 0.1342573265
+    }
+  ],
+  "freight_delivery_spearman": {
+    "rho": 0.12102043809305273,
+    "p_value": 2.133484389329716e-309,
+    "n": 95824
+  },
+  "optimization": {
+    "reference": [
+      "2018-07-01",
+      "2018-08-31"
+    ],
+    "period_note": "Promedio por mes de julio y agosto, no pronóstico. Agosto termina sus compras entregadas el día 29.",
+    "duration": "4 semanas propuestas, aproximadas por un mes de referencia",
+    "budget": 7000,
+    "hours_available": 80,
+    "max_actions": 2,
+    "effectiveness": 0.2,
+    "actions": [
+      {
+        "id": "A1",
+        "state": "SP",
+        "name": "São Paulo",
+        "baseline_orders": 2938.0,
+        "baseline_late": 192.5,
+        "coverage": 0.5,
+        "contacts": 1469,
+        "hours": 60,
+        "setup": 1500,
+        "hourly_rate": 50,
+        "message_cost": 0.2,
+        "cost": 4793.8,
+        "avoided_late": 19.25,
+        "break_even_benefit": 249.03
+      },
+      {
+        "id": "A2",
+        "state": "RJ",
+        "name": "Rio de Janeiro",
+        "baseline_orders": 709.5,
+        "baseline_late": 29.5,
+        "coverage": 1.0,
+        "contacts": 710,
+        "hours": 40,
+        "setup": 1000,
+        "hourly_rate": 50,
+        "message_cost": 0.2,
+        "cost": 3142.0,
+        "avoided_late": 5.9,
+        "break_even_benefit": 532.54
+      },
+      {
+        "id": "A3",
+        "state": "MS",
+        "name": "Mato Grosso do Sul",
+        "baseline_orders": 42.0,
+        "baseline_late": 6.0,
+        "coverage": 1.0,
+        "contacts": 42,
+        "hours": 10,
+        "setup": 600,
+        "hourly_rate": 50,
+        "message_cost": 0.2,
+        "cost": 1108.4,
+        "avoided_late": 1.2,
+        "break_even_benefit": 923.67
+      }
+    ],
+    "base": {
+      "effectiveness": 0.2,
+      "budget": 7000,
+      "hours_available": 80,
+      "value_per_avoided_late": null,
+      "best": {
+        "code": "A1+A3",
+        "selection": [
+          1,
+          0,
+          1
+        ],
+        "cost": 5902.2,
+        "hours": 70,
+        "avoided_late": 20.45,
+        "score": 20.45,
+        "feasible": true
+      },
+      "alternatives": [
+        {
+          "code": "Sin piloto",
+          "selection": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0.0,
+          "hours": 0,
+          "avoided_late": 0.0,
+          "score": 0.0,
+          "feasible": true
+        },
+        {
+          "code": "A3",
+          "selection": [
+            0,
+            0,
+            1
+          ],
+          "cost": 1108.4,
+          "hours": 10,
+          "avoided_late": 1.2,
+          "score": 1.2,
+          "feasible": true
+        },
+        {
+          "code": "A2",
+          "selection": [
+            0,
+            1,
+            0
+          ],
+          "cost": 3142.0,
+          "hours": 40,
+          "avoided_late": 5.9,
+          "score": 5.9,
+          "feasible": true
+        },
+        {
+          "code": "A2+A3",
+          "selection": [
+            0,
+            1,
+            1
+          ],
+          "cost": 4250.4,
+          "hours": 50,
+          "avoided_late": 7.1,
+          "score": 7.1,
+          "feasible": true
+        },
+        {
+          "code": "A1",
+          "selection": [
+            1,
+            0,
+            0
+          ],
+          "cost": 4793.8,
+          "hours": 60,
+          "avoided_late": 19.25,
+          "score": 19.25,
+          "feasible": true
+        },
+        {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 20.45,
+          "score": 20.45,
+          "feasible": true
+        },
+        {
+          "code": "A1+A2",
+          "selection": [
+            1,
+            1,
+            0
+          ],
+          "cost": 7935.8,
+          "hours": 100,
+          "avoided_late": 25.15,
+          "score": 25.15,
+          "feasible": false
+        },
+        {
+          "code": "A1+A2+A3",
+          "selection": [
+            1,
+            1,
+            1
+          ],
+          "cost": 9044.2,
+          "hours": 110,
+          "avoided_late": 26.35,
+          "score": 26.35,
+          "feasible": false
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "effectiveness": 0,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "Sin piloto",
+          "selection": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0.0,
+          "hours": 0,
+          "avoided_late": 0.0,
+          "score": 0.0,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.1,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 10.225,
+          "score": 10.225,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 0.6,
+            "score": 0.6,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 2.95,
+            "score": 2.95,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 3.55,
+            "score": 3.55,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 9.625,
+            "score": 9.625,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 10.225,
+            "score": 10.225,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 12.575,
+            "score": 12.575,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 13.175,
+            "score": 13.175,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 20.45,
+          "score": 20.45,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.3,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 30.675,
+          "score": 30.675,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.8,
+            "score": 1.8,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 8.85,
+            "score": 8.85,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 10.65,
+            "score": 10.65,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 28.875,
+            "score": 28.875,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 30.675,
+            "score": 30.675,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 37.725,
+            "score": 37.725,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 39.525,
+            "score": 39.525,
+            "feasible": false
+          }
+        ]
+      }
+    ],
+    "monetary_sensitivity": [
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": 0,
+        "best": {
+          "code": "Sin piloto",
+          "selection": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0.0,
+          "hours": 0,
+          "avoided_late": 0.0,
+          "score": 0.0,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": -1108.4,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": -3142.0,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": -4250.4,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": -4793.8,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": -5902.2,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": -7935.8,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": -9044.2,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": 150,
+        "best": {
+          "code": "Sin piloto",
+          "selection": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0.0,
+          "hours": 0,
+          "avoided_late": 0.0,
+          "score": 0.0,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": -928.4,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": -2257.0,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": -3185.4,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": -1906.3,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": -2834.7,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": -4163.3,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": -5091.7,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": 300,
+        "best": {
+          "code": "A1",
+          "selection": [
+            1,
+            0,
+            0
+          ],
+          "cost": 4793.8,
+          "hours": 60,
+          "avoided_late": 19.25,
+          "score": 981.2,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": -748.4,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": -1372.0,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": -2120.4,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 981.2,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 232.8,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": -390.8,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": -1139.2,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 80,
+        "value_per_avoided_late": 1000,
+        "best": {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 20.45,
+          "score": 14547.8,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 91.6,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 2758.0,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 2849.6,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 14456.2,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 14547.8,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 17214.2,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 17305.8,
+            "feasible": false
+          }
+        ]
+      }
+    ],
+    "sensitivity_budgets": [
+      {
+        "effectiveness": 0.2,
+        "budget": 4000,
+        "hours_available": 120,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A2",
+          "selection": [
+            0,
+            1,
+            0
+          ],
+          "cost": 3142.0,
+          "hours": 40,
+          "avoided_late": 5.9,
+          "score": 5.9,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": false
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": false
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 5000,
+        "hours_available": 120,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1",
+          "selection": [
+            1,
+            0,
+            0
+          ],
+          "cost": 4793.8,
+          "hours": 60,
+          "avoided_late": 19.25,
+          "score": 19.25,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 7000,
+        "hours_available": 120,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A3",
+          "selection": [
+            1,
+            0,
+            1
+          ],
+          "cost": 5902.2,
+          "hours": 70,
+          "avoided_late": 20.45,
+          "score": 20.45,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": false
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 8000,
+        "hours_available": 120,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A2",
+          "selection": [
+            1,
+            1,
+            0
+          ],
+          "cost": 7935.8,
+          "hours": 100,
+          "avoided_late": 25.15,
+          "score": 25.15,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      },
+      {
+        "effectiveness": 0.2,
+        "budget": 10000,
+        "hours_available": 120,
+        "value_per_avoided_late": null,
+        "best": {
+          "code": "A1+A2",
+          "selection": [
+            1,
+            1,
+            0
+          ],
+          "cost": 7935.8,
+          "hours": 100,
+          "avoided_late": 25.15,
+          "score": 25.15,
+          "feasible": true
+        },
+        "alternatives": [
+          {
+            "code": "Sin piloto",
+            "selection": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0.0,
+            "hours": 0,
+            "avoided_late": 0.0,
+            "score": 0.0,
+            "feasible": true
+          },
+          {
+            "code": "A3",
+            "selection": [
+              0,
+              0,
+              1
+            ],
+            "cost": 1108.4,
+            "hours": 10,
+            "avoided_late": 1.2,
+            "score": 1.2,
+            "feasible": true
+          },
+          {
+            "code": "A2",
+            "selection": [
+              0,
+              1,
+              0
+            ],
+            "cost": 3142.0,
+            "hours": 40,
+            "avoided_late": 5.9,
+            "score": 5.9,
+            "feasible": true
+          },
+          {
+            "code": "A2+A3",
+            "selection": [
+              0,
+              1,
+              1
+            ],
+            "cost": 4250.4,
+            "hours": 50,
+            "avoided_late": 7.1,
+            "score": 7.1,
+            "feasible": true
+          },
+          {
+            "code": "A1",
+            "selection": [
+              1,
+              0,
+              0
+            ],
+            "cost": 4793.8,
+            "hours": 60,
+            "avoided_late": 19.25,
+            "score": 19.25,
+            "feasible": true
+          },
+          {
+            "code": "A1+A3",
+            "selection": [
+              1,
+              0,
+              1
+            ],
+            "cost": 5902.2,
+            "hours": 70,
+            "avoided_late": 20.45,
+            "score": 20.45,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2",
+            "selection": [
+              1,
+              1,
+              0
+            ],
+            "cost": 7935.8,
+            "hours": 100,
+            "avoided_late": 25.15,
+            "score": 25.15,
+            "feasible": true
+          },
+          {
+            "code": "A1+A2+A3",
+            "selection": [
+              1,
+              1,
+              1
+            ],
+            "cost": 9044.2,
+            "hours": 110,
+            "avoided_late": 26.35,
+            "score": 26.35,
+            "feasible": false
+          }
+        ]
+      }
+    ],
+    "principle": "Maximizar retrasos potencialmente evitados, no ventas ni ganancias. En ausencia de eficacia o beneficio económico validado, la autorización de ejecución queda condicionada."
+  },
+  "built_at": "2026-12-08T16:59:55.604758+00:00",
+  "warehouse": {
+    "engine": "SQLite",
+    "loaded": true,
+    "verified_at": "2026-12-08T17:17:14.226960+00:00",
+    "counts": {
+      "source_orders": 99441,
+      "delivered_items": 110197
+    },
+    "referential_checks": {
+      "orders_without_customer": 0,
+      "items_without_product": 0,
+      "items_without_seller": 0,
+      "payments_without_order": 0,
+      "reviews_without_order": 0
+    }
+  },
+  "pilot_design": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "baseline_rate_SP": 0.0655207624234173,
+    "target_relative_reduction": 0.2,
+    "approximate_orders_per_group": 5072,
+    "method": "Normal approximation to two independent proportions, equal allocation; requires revision for clustering, attrition and operational eligibility."
+  }
+}

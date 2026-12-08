@@ -18,7 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from .data import load, persist, parse_elite, parse_olist, MAX_FILE
 from .analytics import analyze
-from . import publicado, sqlserver
+from . import publicado, sqlserver, olist
 from .presentacion import enrich
 from .promociones import evaluate
 
@@ -40,10 +40,12 @@ def warehouse_status():
     except Exception:
         raise HTTPException(503,'El DW no está disponible en este momento.')
 
-def filtered(case, mode, start, end, category, region, store_type='', store='', top=0, product=''):
+def filtered(case, mode, start, end, category, region, store_type='', store='', top=0, product='', include_products=False):
     if start and end and start>end: raise HTTPException(422,'La fecha inicial debe ser anterior a la final.')
     if top not in (0,100,200): raise HTTPException(422,'El ranking debe ser todos, top 100 o top 200.')
     filters=dict(start=start.isoformat() if start else '',end=end.isoformat() if end else '',category=category,region=region,store_type=store_type,store=store,top=top,product=product)
+    if case=='olist' and mode=='real' and olist.available():
+        return olist.summary(filters,include_products=include_products)
     if case=='elite' and mode=='real' and sqlserver.enabled():
         try:
             return sqlserver.summary(filters)
@@ -75,6 +77,16 @@ def summary(case:Case, mode:Mode='demo', start:date|None=None, end:date|None=Non
 @app.get('/api/casos/elite/validacion-clientes')
 def client_validation():
     return publicado.validation()
+
+@app.get('/api/casos/olist/investigacion')
+def olist_investigation():
+    if not olist.available(): raise HTTPException(404,'La fuente de Olist todavía no está cargada.')
+    return olist.investigation()
+
+@app.get('/api/casos/olist/optimizar')
+def olist_optimization(budget:float=Query(7000,ge=0,le=100000),effectiveness:float=Query(.2,ge=0,le=1),hours:float=Query(80,ge=0,le=500)):
+    if not olist.available(): raise HTTPException(404,'La fuente de Olist todavía no está cargada.')
+    return olist.optimize(budget,effectiveness,hours=hours)
 
 def can_import():
     if os.getenv('ALLOW_DATA_IMPORT','true').lower()!='true':raise HTTPException(403,'La carga está deshabilitada en este entorno.')
@@ -163,7 +175,7 @@ def manual_scenario(s:ManualScenario):
 
 @app.get('/api/casos/{case}/exportar')
 def export(case:Case,mode:Mode='demo',start:date|None=None,end:date|None=None,category:str=Query('',max_length=250),region:str=Query('',max_length=150),store_type:str=Query('',max_length=100),store:str=Query('',max_length=200),top:int=0,kind:Literal['categorias','productos']='categorias'):
-    result=filtered(case,mode,start,end,category,region,store_type,store,top)
+    result=filtered(case,mode,start,end,category,region,store_type,store,top,include_products=kind=='productos')
     buf=io.StringIO();writer=csv.writer(buf)
     def safe(value):
         return "'"+value if isinstance(value,str) and value.startswith(('=','+','-','@')) else value

@@ -2,6 +2,8 @@ import type { Filters } from './types';
 export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 export const EMPTY: Filters = { start: '', end: '', category: '', region: '', store_type: '', store: '', top: 0 };
 const translations: Record<string, string> = {
+  health_beauty: 'Salud y belleza', watches_gifts: 'Relojes y regalos', bed_bath_table: 'Cama, baño y mesa', sports_leisure: 'Deportes y ocio', computers_accessories: 'Informática y accesorios', furniture_decor: 'Muebles y decoración', housewares: 'Artículos del hogar', cool_stuff: 'Artículos variados', auto: 'Automotriz', garden_tools: 'Jardinería', electronics: 'Electrónica', telephony: 'Telefonía', toys: 'Juguetes', baby: 'Bebés', perfumery: 'Perfumería', office_furniture: 'Muebles de oficina', pet_shop: 'Mascotas', stationery: 'Papelería', fashion_bags_accessories: 'Bolsos y accesorios', computers: 'Computadoras', musical_instruments: 'Instrumentos musicales', home_appliances: 'Electrodomésticos', small_appliances: 'Pequeños electrodomésticos', luggage_accessories: 'Equipaje y accesorios', books_general_interest: 'Libros', food: 'Alimentos', drinks: 'Bebidas',
+
   Electronics: 'Electrónica', 'Home Appliances': 'Electrodomésticos', Furniture: 'Muebles', Clothing: 'Ropa', Footwear: 'Calzado', Toys: 'Juguetes', Groceries: 'Alimentos y supermercado', Beauty: 'Belleza', Automotive: 'Productos automotrices', Sports: 'Deportes',
   Supermarket: 'Supermercado', Express: 'Tienda exprés', 'Online Warehouse': 'Almacén online', North: 'Norte', South: 'Sur', East: 'Este', West: 'Oeste', Central: 'Central',
 };

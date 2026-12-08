@@ -8,6 +8,7 @@ COPY backend/app ./app
 COPY backend/evidencia ./evidencia
 COPY deploy/elite_original.sqlite.gz /app/seed/elite_original.sqlite.gz
 COPY deploy/elite_resumen.json /app/seed/elite_resumen.json
+COPY deploy/olist_dw.sqlite.gz /app/seed/olist_dw.sqlite.gz
 COPY deploy/start.py ./start.py
 RUN mkdir -p /app/datos && useradd --uid 10001 --create-home appuser && chown -R appuser:appuser /app
 USER appuser
