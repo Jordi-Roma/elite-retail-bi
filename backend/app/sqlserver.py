@@ -44,7 +44,7 @@ def summarize(start,end,category,region,store_type,store,product,top):
     with closing(connect()) as db:
         c = db.cursor()
         db.timeout=120
-        source = records(c,"SELECT TOP 1 source_sha256,filas,unidades FROM dbo.etl_carga WHERE estado='completo' ORDER BY actualizado DESC")
+        source = records(c,"SELECT TOP 1 source_sha256,filas,unidades,CONVERT(varchar(33),actualizado,126)+'Z' imported_at FROM dbo.etl_carga WHERE estado='completo' ORDER BY actualizado DESC")
         if not source or source[0]['source_sha256'] != publicado.metadata()['source_sha256']:
             raise RuntimeError('El DW no tiene una carga completa que coincida con la fuente validada.')
         conditions=[]
@@ -97,6 +97,7 @@ def summarize(start,end,category,region,store_type,store,product,top):
         meta=result['metadata']
         meta['label']='DW SQL Server · datos publicados'
         meta['analytics_engine']='sqlserver'
+        meta['imported_at']=source[0]['imported_at']
         meta['notes']=[n for n in meta.get('notes',[]) if 'SQLite' not in n]
         meta['notes'].append('Consultas al DW alojado en SQL Server. Las fechas diarias se conservan en event_date. Se omitieron los datos de contacto personales en la carga académica.')
         revenue,cost,count=k['revenue'],k['cost'],k['events']
