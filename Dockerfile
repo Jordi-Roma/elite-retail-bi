@@ -6,9 +6,10 @@ COPY backend/requirements.lock.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
 COPY backend/evidencia ./evidencia
-COPY deploy/elite_original.sqlite.gz /tmp/elite_original.sqlite.gz
-COPY deploy/elite_resumen.json /tmp/elite_resumen.json
+COPY deploy/elite_original.sqlite.gz /app/seed/elite_original.sqlite.gz
+COPY deploy/elite_resumen.json /app/seed/elite_resumen.json
 COPY deploy/start.py ./start.py
 RUN mkdir -p /app/datos && useradd --uid 10001 --create-home appuser && chown -R appuser:appuser /app
 USER appuser
 CMD ["python", "start.py"]
+
