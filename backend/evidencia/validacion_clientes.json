@@ -1,0 +1,568 @@
+{
+  "source": "Archivos originales publicados de Elite Retail; procedencia operativa no verificada.",
+  "records": 1000000,
+  "customers": 99996,
+  "categories": [
+    "Automotive",
+    "Beauty",
+    "Clothing",
+    "Electronics",
+    "Footwear",
+    "Furniture",
+    "Groceries",
+    "Home Appliances",
+    "Sports",
+    "Toys"
+  ],
+  "design": "Grupos formados solo con pasado; evaluación sobre registros posteriores, incluyendo ceros de clientes sin actividad futura. Cortes adicionales son sensibilidad, no réplicas independientes.",
+  "rfm_rule": "Quintiles R/F/M en cada período de formación; suma 3–15. Alto >=12, intermedio 8–11, bajo <=7. Empates de variables discretas permanecen juntos.",
+  "practical_screen": "Criterio exploratorio del analista, no objetivo empresarial: buscar diferencias futuras de contribución del orden de 10% y consistentes entre cortes; revisar dirección, incertidumbre y cobertura. No elegir grupos por diferencias históricas impuestas por su definición.",
+  "limitations": [
+    "M y contribución estimados con precios y costos de catálogo, no cobros históricos.",
+    "Frecuencia cuenta registros transaccionales; no hay identificador independiente de cesta/pedido.",
+    "Los intervalos normales son aproximados y asumen independencia entre clientes; no prueban causalidad ni respuesta a ofertas.",
+    "La muestra y su origen no se verificaron como operaciones reales.",
+    "No se prueban todos los algoritmos posibles: se evalúan RFM y afinidad de categoría interpretables."
+  ],
+  "overall": {
+    "frequency_per_customer": {
+      "mean": 10.00040001600064,
+      "median": 10.0,
+      "p25": 8.0,
+      "p75": 12.0
+    },
+    "catalog_value_per_customer": {
+      "mean": 86219.07257550303,
+      "median": 83715.845,
+      "p25": 63280.9225,
+      "p75": 106660.56
+    }
+  },
+  "validations": [
+    {
+      "name": "Enero–junio frente a julio–diciembre",
+      "train_quarters": [
+        1,
+        2
+      ],
+      "test_quarters": [
+        3,
+        4
+      ],
+      "training_cutoff": "2025-06-30",
+      "customers_with_history": 99300,
+      "customers_without_history": 696,
+      "thresholds": {
+        "recency": [
+          8.0,
+          18.0,
+          33.0,
+          57.0
+        ],
+        "frequency": [
+          3.0,
+          4.0,
+          5.0,
+          7.0
+        ],
+        "value": [
+          23494.542,
+          35051.82,
+          46541.882,
+          61328.802
+        ]
+      },
+      "groups": [
+        {
+          "segment": "Historial alto",
+          "customers": 26251,
+          "train_events_mean": 7.517961220524932,
+          "train_value_mean": 68616.9192777418,
+          "train_margin_mean": 51512.74559597729,
+          "future_events_mean": 5.025827587520475,
+          "future_value_mean": 43301.20913069979,
+          "future_margin_mean": 32397.45415222277,
+          "future_active_rate": 0.9932193059312027,
+          "future_margin_se": 109.23000992228798
+        },
+        {
+          "segment": "Historial intermedio",
+          "customers": 36178,
+          "train_events_mean": 5.23063740394715,
+          "train_value_mean": 44630.928567914205,
+          "train_margin_mean": 33351.174788545526,
+          "future_events_mean": 5.020122726518879,
+          "future_value_mean": 43332.68812731494,
+          "future_margin_mean": 32432.23003620985,
+          "future_active_rate": 0.994223008458179,
+          "future_margin_se": 92.94018421363097
+        },
+        {
+          "segment": "Historial bajo",
+          "customers": 36871,
+          "train_events_mean": 3.0030918608120203,
+          "train_value_mean": 23659.458205093433,
+          "train_margin_mean": 17548.851039027963,
+          "future_events_mean": 5.033793496243661,
+          "future_value_mean": 43359.97232811695,
+          "future_margin_mean": 32415.90838707927,
+          "future_active_rate": 0.9931653603102709,
+          "future_margin_se": 92.54335976061724
+        }
+      ],
+      "correlations": {
+        "previous_frequency_future_frequency": -0.0019370356921947327,
+        "previous_value_future_value": -0.0008241837780532539,
+        "previous_margin_future_margin": -0.0005989648948339707,
+        "previous_recency_future_frequency": 0.004048154042023384,
+        "rfm_score_future_margin": -0.001206526416115588,
+        "value_spearman": -0.0016527511871936857
+      },
+      "high_vs_low_future_margin": {
+        "difference": -18.45423485650099,
+        "difference_ci95": [
+          -299.0525096243354,
+          262.14403991133344
+        ],
+        "ratio": 0.9994307043740334
+      },
+      "category_targeting": {
+        "customers": 44205,
+        "coverage_of_history_customers": 0.445166163141994,
+        "future_events": 222289,
+        "predicted_category_match": 0.10068424438456244,
+        "fixed_category": "Electronics",
+        "fixed_category_match": 0.10761216254515518,
+        "difference_percentage_points": -0.6927918160592739,
+        "difference_pp_ci95": [
+          -0.8711178755651701,
+          -0.5144657565533776
+        ],
+        "stable_preference_customers": 20309,
+        "same_favorite_rate": 0.09877394258703039,
+        "same_favorite_chance": 0.10067764380127124,
+        "category_details": [
+          {
+            "category": "Automotive",
+            "customers": 4260,
+            "future_category_buyer_rate": 0.397887323943662,
+            "other_customers_buyer_rate": 0.3921611952861953,
+            "relative_lift": 0.014601466759830206
+          },
+          {
+            "category": "Beauty",
+            "customers": 4428,
+            "future_category_buyer_rate": 0.4006323396567299,
+            "other_customers_buyer_rate": 0.39481617337043595,
+            "relative_lift": 0.014731327333029398
+          },
+          {
+            "category": "Clothing",
+            "customers": 3881,
+            "future_category_buyer_rate": 0.3718113888173151,
+            "other_customers_buyer_rate": 0.3714249782538069,
+            "relative_lift": 0.001040346196760522
+          },
+          {
+            "category": "Electronics",
+            "customers": 5188,
+            "future_category_buyer_rate": 0.42193523515805703,
+            "other_customers_buyer_rate": 0.4190751445086705,
+            "relative_lift": 0.0068247680323292315
+          },
+          {
+            "category": "Footwear",
+            "customers": 4333,
+            "future_category_buyer_rate": 0.3974151857835218,
+            "other_customers_buyer_rate": 0.3930523234386682,
+            "relative_lift": 0.01109995307160272
+          },
+          {
+            "category": "Furniture",
+            "customers": 4532,
+            "future_category_buyer_rate": 0.3976169461606355,
+            "other_customers_buyer_rate": 0.3976131183521864,
+            "relative_lift": 9.626967201192826e-06
+          },
+          {
+            "category": "Groceries",
+            "customers": 3727,
+            "future_category_buyer_rate": 0.36973437080762006,
+            "other_customers_buyer_rate": 0.369267470938445,
+            "relative_lift": 0.0012643947975934378
+          },
+          {
+            "category": "Home Appliances",
+            "customers": 4489,
+            "future_category_buyer_rate": 0.39919803965248385,
+            "other_customers_buyer_rate": 0.4008184704306462,
+            "relative_lift": -0.004042804655237986
+          },
+          {
+            "category": "Sports",
+            "customers": 4855,
+            "future_category_buyer_rate": 0.41071060762100925,
+            "other_customers_buyer_rate": 0.4045105617025782,
+            "relative_lift": 0.01532727821082136
+          },
+          {
+            "category": "Toys",
+            "customers": 4512,
+            "future_category_buyer_rate": 0.39694148936170215,
+            "other_customers_buyer_rate": 0.4048930244334726,
+            "relative_lift": -0.019638607217045134
+          }
+        ]
+      }
+    },
+    {
+      "name": "Primer trimestre frente a segundo",
+      "train_quarters": [
+        1
+      ],
+      "test_quarters": [
+        2
+      ],
+      "training_cutoff": "2025-03-31",
+      "customers_with_history": 91364,
+      "customers_without_history": 8632,
+      "thresholds": {
+        "recency": [
+          7.0,
+          16.0,
+          29.0,
+          48.0
+        ],
+        "frequency": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "value": [
+          9916.416,
+          16992.288,
+          24638.875999999997,
+          35298.616
+        ]
+      },
+      "groups": [
+        {
+          "segment": "Historial alto",
+          "customers": 21702,
+          "train_events_mean": 4.581605381992443,
+          "train_value_mean": 42327.39904248456,
+          "train_margin_mean": 31781.02625887015,
+          "future_events_mean": 2.5033176665745094,
+          "future_value_mean": 21574.27317021473,
+          "future_margin_mean": 16114.953265136854,
+          "future_active_rate": 0.9201916874020828,
+          "future_margin_se": 85.2038765141683
+        },
+        {
+          "segment": "Historial intermedio",
+          "customers": 34013,
+          "train_events_mean": 2.7785846588069267,
+          "train_value_mean": 24072.08122776585,
+          "train_margin_mean": 18009.430564490045,
+          "future_events_mean": 2.497162849498721,
+          "future_value_mean": 21512.019888278013,
+          "future_margin_mean": 16069.497499191488,
+          "future_active_rate": 0.917090524211331,
+          "future_margin_se": 67.14610056722488
+        },
+        {
+          "segment": "Historial bajo",
+          "customers": 35649,
+          "train_events_mean": 1.4975174619203904,
+          "train_value_mean": 11074.121502706948,
+          "train_margin_mean": 8184.943357737945,
+          "future_events_mean": 2.494740385424556,
+          "future_value_mean": 21520.34615388931,
+          "future_margin_mean": 16095.472255603245,
+          "future_active_rate": 0.9150607310162978,
+          "future_margin_se": 66.29570954098844
+        }
+      ],
+      "correlations": {
+        "previous_frequency_future_frequency": -0.00026065419809722317,
+        "previous_value_future_value": 0.0009768424580671037,
+        "previous_margin_future_margin": 0.0019547737411847914,
+        "previous_recency_future_frequency": 0.0014284770305401117,
+        "rfm_score_future_margin": -0.0011149346039679019,
+        "value_spearman": -0.00019027327077364943
+      },
+      "high_vs_low_future_margin": {
+        "difference": 19.481009533608812,
+        "difference_ci95": [
+          -192.11568928933588,
+          231.0777083565535
+        ],
+        "ratio": 1.0012103409719355
+      },
+      "category_targeting": {
+        "customers": 18408,
+        "coverage_of_history_customers": 0.20147979510529312,
+        "future_events": 46405,
+        "predicted_category_match": 0.10078655317314944,
+        "fixed_category": "Electronics",
+        "fixed_category_match": 0.10742376899041052,
+        "difference_percentage_points": -0.663721581726108,
+        "difference_pp_ci95": [
+          -1.0520056421802535,
+          -0.2754375212719625
+        ],
+        "stable_preference_customers": 3966,
+        "same_favorite_rate": 0.10892586989409984,
+        "same_favorite_chance": 0.1006964391477839,
+        "category_details": [
+          {
+            "category": "Automotive",
+            "customers": 1804,
+            "future_category_buyer_rate": 0.21452328159645231,
+            "other_customers_buyer_rate": 0.21969629298794105,
+            "relative_lift": -0.023546193343247146
+          },
+          {
+            "category": "Beauty",
+            "customers": 1869,
+            "future_category_buyer_rate": 0.21883360085607276,
+            "other_customers_buyer_rate": 0.22174423152131403,
+            "relative_lift": -0.013126071624377289
+          },
+          {
+            "category": "Clothing",
+            "customers": 1543,
+            "future_category_buyer_rate": 0.23655217109526896,
+            "other_customers_buyer_rate": 0.20720098863294775,
+            "relative_lift": 0.14165561012025973
+          },
+          {
+            "category": "Electronics",
+            "customers": 2110,
+            "future_category_buyer_rate": 0.24123222748815165,
+            "other_customers_buyer_rate": 0.23681851793757142,
+            "relative_lift": 0.018637518674716747
+          },
+          {
+            "category": "Footwear",
+            "customers": 1816,
+            "future_category_buyer_rate": 0.22246696035242292,
+            "other_customers_buyer_rate": 0.21927904587483807,
+            "relative_lift": 0.014538162845730618
+          },
+          {
+            "category": "Furniture",
+            "customers": 1876,
+            "future_category_buyer_rate": 0.2105543710021322,
+            "other_customers_buyer_rate": 0.22206329340246736,
+            "relative_lift": -0.05182721657413414
+          },
+          {
+            "category": "Groceries",
+            "customers": 1550,
+            "future_category_buyer_rate": 0.20387096774193547,
+            "other_customers_buyer_rate": 0.20486783797626204,
+            "relative_lift": -0.00486591865357644
+          },
+          {
+            "category": "Home Appliances",
+            "customers": 1944,
+            "future_category_buyer_rate": 0.22890946502057613,
+            "other_customers_buyer_rate": 0.22311563408633414,
+            "relative_lift": 0.02596783931331359
+          },
+          {
+            "category": "Sports",
+            "customers": 2023,
+            "future_category_buyer_rate": 0.23133959466139398,
+            "other_customers_buyer_rate": 0.23063319192755846,
+            "relative_lift": 0.0030628840885027486
+          },
+          {
+            "category": "Toys",
+            "customers": 1873,
+            "future_category_buyer_rate": 0.2226374799786439,
+            "other_customers_buyer_rate": 0.22277100490552124,
+            "relative_lift": -0.000599381983907521
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tercer trimestre frente a cuarto",
+      "train_quarters": [
+        3
+      ],
+      "test_quarters": [
+        4
+      ],
+      "training_cutoff": "2025-09-30",
+      "customers_with_history": 92161,
+      "customers_without_history": 7835,
+      "thresholds": {
+        "recency": [
+          7.0,
+          16.0,
+          29.0,
+          48.0
+        ],
+        "frequency": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "value": [
+          10072.119999999999,
+          17241.6,
+          25004.899999999998,
+          35787.84
+        ]
+      },
+      "groups": [
+        {
+          "segment": "Historial alto",
+          "customers": 22177,
+          "train_events_mean": 4.624205257699418,
+          "train_value_mean": 42893.226351625555,
+          "train_margin_mean": 32209.056044099743,
+          "future_events_mean": 2.4743653334535782,
+          "future_value_mean": 21382.845571087164,
+          "future_margin_mean": 16000.103971682374,
+          "future_active_rate": 0.9173017089777697,
+          "future_margin_se": 83.18819508014114
+        },
+        {
+          "segment": "Historial intermedio",
+          "customers": 34457,
+          "train_events_mean": 2.8116493020286155,
+          "train_value_mean": 24251.946582697277,
+          "train_margin_mean": 18143.211153031312,
+          "future_events_mean": 2.4979539716167976,
+          "future_value_mean": 21558.270599007457,
+          "future_margin_mean": 16131.552469454684,
+          "future_active_rate": 0.916388542241054,
+          "future_margin_se": 67.45165256309096
+        },
+        {
+          "segment": "Historial bajo",
+          "customers": 35527,
+          "train_events_mean": 1.518366312945084,
+          "train_value_mean": 11160.100967151746,
+          "train_margin_mean": 8262.460670475977,
+          "future_events_mean": 2.49497565232077,
+          "future_value_mean": 21497.7007771554,
+          "future_margin_mean": 16087.819116728122,
+          "future_active_rate": 0.9175275142849101,
+          "future_margin_se": 66.29106994693757
+        }
+      ],
+      "correlations": {
+        "previous_frequency_future_frequency": -0.0036628667304892115,
+        "previous_value_future_value": -0.00228639195490593,
+        "previous_margin_future_margin": -0.0029007172098204728,
+        "previous_recency_future_frequency": 0.00464749091182791,
+        "rfm_score_future_margin": -0.004233869918792776,
+        "value_spearman": -0.0008141408546456011
+      },
+      "high_vs_low_future_margin": {
+        "difference": -87.7151450457477,
+        "difference_ci95": [
+          -296.2022323954202,
+          120.77194230392482
+        ],
+        "ratio": 0.9945477292845404
+      },
+      "category_targeting": {
+        "customers": 18954,
+        "coverage_of_history_customers": 0.20566183092631374,
+        "future_events": 47561,
+        "predicted_category_match": 0.09858918021067682,
+        "fixed_category": "Electronics",
+        "fixed_category_match": 0.10681020163579404,
+        "difference_percentage_points": -0.8221021425117214,
+        "difference_pp_ci95": [
+          -1.204667184343516,
+          -0.43953710067992696
+        ],
+        "stable_preference_customers": 4046,
+        "same_favorite_rate": 0.09515570934256055,
+        "same_favorite_chance": 0.10063270168641443,
+        "category_details": [
+          {
+            "category": "Automotive",
+            "customers": 1849,
+            "future_category_buyer_rate": 0.23039480800432666,
+            "other_customers_buyer_rate": 0.22007042253521128,
+            "relative_lift": 0.04691400757166031
+          },
+          {
+            "category": "Beauty",
+            "customers": 1846,
+            "future_category_buyer_rate": 0.2150595882990249,
+            "other_customers_buyer_rate": 0.22150251896141282,
+            "relative_lift": -0.02908739229060553
+          },
+          {
+            "category": "Clothing",
+            "customers": 1670,
+            "future_category_buyer_rate": 0.21377245508982035,
+            "other_customers_buyer_rate": 0.20435181399255176,
+            "relative_lift": 0.046100109968252756
+          },
+          {
+            "category": "Electronics",
+            "customers": 2248,
+            "future_category_buyer_rate": 0.22464412811387902,
+            "other_customers_buyer_rate": 0.2345711966011589,
+            "relative_lift": -0.04232006585258152
+          },
+          {
+            "category": "Footwear",
+            "customers": 1950,
+            "future_category_buyer_rate": 0.21076923076923076,
+            "other_customers_buyer_rate": 0.22044983427741627,
+            "relative_lift": -0.04391295434590048
+          },
+          {
+            "category": "Furniture",
+            "customers": 1912,
+            "future_category_buyer_rate": 0.23117154811715482,
+            "other_customers_buyer_rate": 0.22178639098494166,
+            "relative_lift": 0.04231619934178177
+          },
+          {
+            "category": "Groceries",
+            "customers": 1624,
+            "future_category_buyer_rate": 0.19950738916256158,
+            "other_customers_buyer_rate": 0.2029998785027116,
+            "relative_lift": -0.01720439128294038
+          },
+          {
+            "category": "Home Appliances",
+            "customers": 1948,
+            "future_category_buyer_rate": 0.21149897330595482,
+            "other_customers_buyer_rate": 0.22630884684025585,
+            "relative_lift": -0.06544098359864314
+          },
+          {
+            "category": "Sports",
+            "customers": 1987,
+            "future_category_buyer_rate": 0.24157020634121792,
+            "other_customers_buyer_rate": 0.22624037971033778,
+            "relative_lift": 0.06775902096039332
+          },
+          {
+            "category": "Toys",
+            "customers": 1920,
+            "future_category_buyer_rate": 0.20989583333333334,
+            "other_customers_buyer_rate": 0.226870269611374,
+            "relative_lift": -0.07482001192627685
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": "0e34a3242fbb3d7292387379d2ad7d336b002aa75a6b03e6dea8004d21ec2d7d"
+}

@@ -1,0 +1,48 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, CheckCircle2, FlaskConical, Info, Loader2, SlidersHorizontal } from 'lucide-react';
+import type { Case, Filters, Mode, Simulation, Summary } from './types';
+import { label, money, num, request } from './lib';
+import { Metric, Panel } from './components';
+
+export default function Simulador({ data, caseId, mode, filters, initialProduct }: { data: Summary; caseId: Case; mode: Mode; filters: Filters; initialProduct: string }) {
+  const [manual, setManual] = useState(false), [product, setProduct] = useState(initialProduct), [discount, setDiscount] = useState(10), [volume, setVolume] = useState(0), [investment, setInvestment] = useState(500);
+  const [price, setPrice] = useState(100), [cost, setCost] = useState(60), [units, setUnits] = useState(100);
+  const [result, setResult] = useState<Simulation | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const requestVersion = useRef(0);
+  useEffect(() => { setProduct(initialProduct); }, [initialProduct, caseId, mode, filters]);
+  useEffect(() => { requestVersion.current++; setResult(null); setError(''); return () => { requestVersion.current++; }; }, [discount, volume, investment, manual, price, cost, units, product, data]);
+  const currency = manual ? 'XXX' : data.metadata.currency;
+  const selectedProduct = data.products.find(p => p.id === product);
+  const canRun = manual || data.kpis.units > 0;
+  async function calculate(event: React.FormEvent) {
+    event.preventDefault(); setBusy(true); setError('');
+    const version=++requestVersion.current;
+    try {
+      const payload = manual ? { price, cost, units, discount, volume_change: volume, campaign_cost: investment } : { case: caseId, mode, ...filters, start: filters.start || null, end: filters.end || null, product, discount, volume_change: volume, campaign_cost: investment };
+      const response = await request<Simulation>(manual ? '/api/escenarios/manual' : '/api/escenarios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if(version===requestVersion.current)setResult(response);
+    } catch (e) { if(version===requestVersion.current)setError((e as Error).message); } finally { setBusy(false); }
+  }
+  function example() { setManual(true); setPrice(100); setCost(60); setUnits(100); setDiscount(10); setVolume(50); setInvestment(500); }
+  return <>
+    <div className="notice neutral"><SlidersHorizontal size={23} /><div><strong>Calculamos condiciones. No predecimos demanda.</strong><p>El volumen adicional lo definís vos. La contribución descuenta la inversión indicada y mantiene constantes los costos unitarios. No incluye otros gastos ni impuestos.</p></div><button className="text-action" onClick={example}>Cargar ejemplo del informe <ArrowRight size={16} /></button></div>
+    <div className="scenario-grid"><Panel title="Configurá una alternativa" subtitle="Elegí la base y hacé explícitos los supuestos"><form className="scenario-inputs promo-form" onSubmit={calculate}>
+      <div className="segmented" role="group" aria-label="Base del escenario"><button type="button" className={!manual ? 'selected' : ''} onClick={() => setManual(false)}>Datos seleccionados</button><button type="button" className={manual ? 'selected' : ''} onClick={() => setManual(true)}>Ejemplo hipotético</button></div>
+      {manual ? <><p className="field-hint">Valores manuales independientes de Elite Retail y Olist.</p><div className="form-three"><label>Precio inicial<input type="number" required min="0" max="10000000" step="0.01" value={price} onChange={e => setPrice(+e.target.value)} /></label><label>Costo unitario<input type="number" required min="0" max="10000000" step="0.01" value={cost} onChange={e => setCost(+e.target.value)} /></label><label>Unidades de referencia<input type="number" required min="1" max="10000000" step="1" value={units} onChange={e => setUnits(+e.target.value)} /></label></div></> : <><label>Producto o cartera<select value={product} onChange={e => setProduct(e.target.value)}><option value="">Toda la selección actual</option>{data.products.map(p => <option key={p.id} value={p.id}>{p.id} · {label(p.category)} · {p.name}</option>)}</select></label><div className="base-context"><strong>{selectedProduct ? `Producto ${selectedProduct.id}` : `${num(data.scope.product_count)} productos en la selección`}</strong><span>{selectedProduct ? selectedProduct.name : `Período de referencia: ${filters.start || data.options.start} al ${filters.end || data.options.end}`}</span><span>{num(selectedProduct?.units ?? data.kpis.units)} unidades observadas · {money(selectedProduct?.margin ?? (selectedProduct ? null : data.kpis.gross_margin), currency, true)} de margen estimado</span></div></>}
+      <label>Descuento propuesto <span>{discount}%</span><input aria-label="Descuento propuesto" type="range" min="0" max="90" step="1" value={discount} onChange={e => setDiscount(+e.target.value)} /></label>
+      <label>Cambio supuesto en unidades <span>{volume > 0 ? '+' : ''}{volume}%</span><input aria-label="Cambio supuesto en unidades" type="range" min="-100" max="200" step="1" value={volume} onChange={e => setVolume(+e.target.value)} /></label>
+      <label>Inversión comercial ({currency === 'XXX' ? 'u. m.' : currency})<input aria-label="Inversión comercial" type="number" required min="0" max="100000000" step="0.01" value={investment} onChange={e => setInvestment(+e.target.value)} /></label>
+      <button className="primary full" type="submit" disabled={busy || !canRun}>{busy ? <Loader2 size={18} className="spin" /> : <FlaskConical size={18} />}Evaluar alternativa</button>{error && <p className="error-text" role="alert">{error}</p>}
+    </form></Panel><Panel title="Resultado del escenario" subtitle={manual ? 'Ejemplo hipotético. No son resultados del dataset.' : 'Estimación sobre los datos y filtros seleccionados'}>
+      {!result ? <div className="scenario-placeholder"><FlaskConical size={52} /><h3>¿La oferta conserva la contribución?</h3><p>Evaluá la alternativa para conocer el margen después de la inversión y el volumen necesario para mantener la referencia.</p></div> : <div className="scenario-results" aria-live="polite">
+        <div className={'scenario-verdict ' + (result.conserves_margin == null ? 'neutral' : result.conserves_margin ? 'favorable' : 'unfavorable')}><CheckCircle2 size={20} /><span>{result.conserves_margin == null ? 'Faltan costos para evaluar la contribución' : result.conserves_margin ? 'Conserva la contribución bajo estos supuestos' : 'Reduce la contribución bajo estos supuestos'}</span></div>
+        <div className="main-scenario-number"><small>Contribución estimada después de la inversión</small><strong>{money(result.scenario_contribution, currency, !manual)}</strong><span className={(result.delta_contribution ?? 0) < 0 ? 'negative' : 'positive'}>{money(result.delta_contribution, currency, !manual)} frente a la referencia</span></div>
+        <dl><dt>Contribución de referencia</dt><dd>{money(result.base_margin, currency, !manual)}</dd><dt>Unidades de referencia</dt><dd>{num(result.base_units)}</dd><dt>Unidades del escenario</dt><dd>{num(result.scenario_units)}</dd><dt>Inversión descontada</dt><dd>{money(result.investment, currency)}</dd><dt>Precio promocional medio</dt><dd>{money(result.unit_price * (1 - discount / 100), currency)}</dd><dt>Costo unitario medio</dt><dd>{money(result.unit_cost, currency)}</dd></dl>
+        <div className="threshold"><span>Unidades necesarias para conservar la contribución</span><strong>{result.required_units == null ? 'No calculable' : num(result.required_units)}</strong><p>{result.break_even_volume != null ? `${num(result.break_even_volume, 2)}% frente al volumen de referencia` : result.unit_cost == null ? 'La fuente no aporta costos completos.' : 'El precio promocional no supera el costo unitario; aumentar unidades no compensa esa diferencia.'}</p></div>
+        <p className="field-hint">Descuento máximo para conservar la referencia con el volumen supuesto: <b>{result.max_discount == null ? 'sin descuento viable o no calculable' : num(result.max_discount, 2) + '%'}</b>.</p>
+      </div>}
+    </Panel></div>
+    {result && <><div className="notice neutral"><Info size={20} /><p>{result.note}</p></div><Panel title="Sensibilidad al volumen" subtitle="Mismo descuento e inversión. Solo cambia el volumen supuesto."><div className="table-wrap"><table><thead><tr><th>Cambio supuesto</th><th>Unidades</th><th>Contribución estimada</th><th>Diferencia frente a referencia</th></tr></thead><tbody>{result.sensitivity.map(s => <tr key={s.volume_change}><td>{s.volume_change > 0 ? '+' : ''}{s.volume_change}%</td><td>{num(s.units)}</td><td>{money(s.contribution, currency)}</td><td className={(s.delta ?? 0) < 0 ? 'negative' : 'positive'}>{money(s.delta, currency)}</td></tr>)}</tbody></table></div></Panel></>}
+    <details className="methodology"><summary>Ver fórmulas y condiciones del modelo</summary><p>Precio promocional = precio de referencia × (1 − descuento).</p><p>Contribución del escenario = unidades supuestas × (precio promocional − costo unitario) − inversión comercial.</p><p>Se mantienen la mezcla de productos, los costos unitarios y la duración del período comparado. Las unidades se redondean a enteros. El umbral de una cartera no es una asignación optimizada de unidades por producto.</p><p>No se modela elasticidad ni se asume causalidad del descuento. Stock, respuesta a campañas y presupuesto real deben definirse antes de recomendar una acción ejecutable.</p></details>
+  </>;
+}
