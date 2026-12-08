@@ -18,7 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from .data import load, persist, parse_elite, parse_olist, MAX_FILE
 from .analytics import analyze
-from . import publicado
+from . import publicado, sqlserver
 from .presentacion import enrich
 from .promociones import evaluate
 
@@ -29,12 +29,26 @@ app.add_middleware(CORSMiddleware, allow_origins=[s.strip() for s in os.getenv('
 
 @app.get('/api/salud')
 def health():
-    return dict(status='ok',sqlserver_configured=bool(os.getenv('SQLSERVER_CONNECTION_STRING')),imports_enabled=os.getenv('ALLOW_DATA_IMPORT','true').lower()=='true')
+    return dict(status='ok',sqlserver_configured=bool(os.getenv('SQLSERVER_CONNECTION_STRING')),analytics_source='sqlserver' if sqlserver.enabled() else 'sqlite',imports_enabled=os.getenv('ALLOW_DATA_IMPORT','true').lower()=='true')
+
+@app.get('/api/dw/estado')
+def warehouse_status():
+    if not sqlserver.enabled():
+        return dict(connected=False,loaded=False,reason='El DW no está activado como fuente de análisis.')
+    try:
+        return sqlserver.status()
+    except Exception:
+        raise HTTPException(503,'El DW no está disponible en este momento.')
 
 def filtered(case, mode, start, end, category, region, store_type='', store='', top=0, product=''):
     if start and end and start>end: raise HTTPException(422,'La fecha inicial debe ser anterior a la final.')
     if top not in (0,100,200): raise HTTPException(422,'El ranking debe ser todos, top 100 o top 200.')
     filters=dict(start=start.isoformat() if start else '',end=end.isoformat() if end else '',category=category,region=region,store_type=store_type,store=store,top=top,product=product)
+    if case=='elite' and mode=='real' and sqlserver.enabled():
+        try:
+            return sqlserver.summary(filters)
+        except Exception:
+            raise HTTPException(503,'No se pudo consultar el DW de SQL Server. Reintentá en unos momentos.')
     if case=='elite' and mode=='real' and publicado.available():
         return publicado.summary(filters)
     payload=load(case,mode)

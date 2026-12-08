@@ -9,3 +9,5 @@
 backend/datos/
 **/*.tsbuildinfo
 .verificacion/
+
+deploy/*.log
