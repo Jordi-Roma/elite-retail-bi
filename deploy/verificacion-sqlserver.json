@@ -1,0 +1,32 @@
+[
+  {
+    "filters": {},
+    "registros": 1000000,
+    "segundos": 21.06
+  },
+  {
+    "filters": {
+      "category": "Toys",
+      "store_type": "Express",
+      "top": 200
+    },
+    "registros": 35049,
+    "segundos": 7.71
+  },
+  {
+    "filters": {
+      "start": "2025-11-03",
+      "end": "2025-11-30",
+      "store": "14"
+    },
+    "registros": 3839,
+    "segundos": 6.07
+  },
+  {
+    "filters": {
+      "start": "2026-01-01"
+    },
+    "registros": 0,
+    "segundos": 5.11
+  }
+]
