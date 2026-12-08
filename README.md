@@ -2,6 +2,10 @@
 
 Aplicación académica con backend Python/FastAPI y frontend React/TypeScript/Vite. Diseño celeste adaptable a computadora y celular. **Elite Retail es el caso principal**; Olist se conserva como aplicación adicional e independiente.
 
+## Sitio publicado
+
+Frontend: https://elite-retail-bi-jordi.onrender.com. Backend: https://elite-retail-api-jordi.onrender.com. El despliegue permite activar las consultas al DW de SQL Server con `ANALYTICS_SOURCE=sqlserver`. La fuente activa y el estado real del DW se comprueban en `/api/salud` y `/api/dw/estado`. Ver [despliegue y carga](docs/DESPLIEGUE.md).
+
 ## Iniciar la aplicación
 
 En esta entrega las dependencias ya están instaladas en la carpeta final. Abrí `iniciar-backend.cmd` y `iniciar-frontend.cmd`, uno en cada ventana. Después ingresá a **http://localhost:5173**. API y contrato OpenAPI: **http://127.0.0.1:8000/documentacion**.
@@ -21,7 +25,7 @@ npm.cmd run dev
 ## Qué cambió en esta versión
 
 - Elite inicia en **Datos publicados**, con **1.000.000 de registros originales, 10.508.971 unidades, 2.000 productos y 99.996 clientes con actividad**.
-- Las transacciones se consultan en una base analítica SQLite y el navegador recibe agregados. Esto no acredita la construcción o carga del DW de SQL Server.
+- En modo local las transacciones se consultan en SQLite. En el despliegue, al activar SQL Server, los indicadores se calculan directamente sobre el DW y el navegador recibe agregados. La carga y conciliación se realizan con `deploy/cargar_dw.py`.
 - Se muestran ventas y margen **estimados** con precios y costos del catálogo. Los CSV no confirman una moneda: la interfaz usa **u. m.**, sin atribuir automáticamente GBP.
 - Hay filtros de fechas, categoría, región y tipo de establecimiento, más comparación de todos los productos o top 100/200 por unidades. El desempate del original utiliza ID ascendente.
 - Se pueden explorar categorías, productos y formatos; distinguir total y promedio por establecimiento; buscar productos y llevar uno al simulador.
@@ -54,7 +58,7 @@ Para Olist: ZIP con pedidos, ítems, clientes y productos; opcionales pagos, res
 
 ## SQL Server y DW
 
-`base_datos/DW_Elite_Retail_Destino.sql` es el esquema base del ingeniero; no se ejecuta automáticamente. `base_datos/exportar_elite.sql` es una consulta de solo lectura. Configurá `SQLSERVER_CONNECTION_STRING` en `backend/.env` e instalá Microsoft ODBC Driver 18 si vas a sincronizar.
+`base_datos/DW_Elite_Retail_Destino.sql` es el esquema base del ingeniero. El cargador `deploy/cargar_dw.py` crea sus tablas en la base alojada, añade la fecha diaria y el control de carga, e integra los CSV por lotes. Omite nombres y datos de contacto personales. No se ejecuta automáticamente al iniciar el backend. `base_datos/exportar_elite.sql` es una consulta de solo lectura. Configurá `SQLSERVER_CONNECTION_STRING` en `backend/.env` e instalá Microsoft ODBC Driver 18 si vas a sincronizar.
 
 El esquema original tiene tiempo mensual. Para análisis diarios o recencia desde el DW debe preservarse la fecha original. `txn_id` no demuestra la existencia de una cesta. Debe documentarse su mapeo a la tabla de hechos y la procedencia de los precios/costos de referencia. Las dimensiones SCD1 no reconstruyen historia ausente.
 
